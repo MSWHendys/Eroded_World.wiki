@@ -7,12 +7,12 @@
 
 ### 📘 Essentials
 - [[Core Systems]]
-  - ⚡ [[Energy]]
-  - 🌑 [[Darkness]]
-  - ⛏️ [[Mining & Collapse]]
-  - 🌍 [[Territory System]]
-  - 📦 [[Loot System]]
-  - 🧭 [[Death System]]
+  - ⚡ [[Core Systems#energy--stamina|Energy]]
+  - 🌑 [[Core Systems#true-darkness|Darkness]]
+  - ⛏️ [[Core Systems#mining--structural-collapse|Mining & Collapse]]
+  - 🌍 [[Core Systems#territory--threat-level|Territory System]]
+  - 📦 [[Core Systems#intelligent-loot-system|Loot System]]
+  - 🧭 [[Core Systems#death--soul-recovery|Death System]]
 
 ---
 
