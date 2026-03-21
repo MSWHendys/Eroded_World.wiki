@@ -7,18 +7,18 @@
 
 ### 📘 Essentials
 - [[Core Systems]]
-  - ⚡ [[Core Systems#energy--stamina|Energy]]
-  - 🌑 [[Core Systems#true-darkness|Darkness]]
-  - ⛏️ [[Core Systems#mining--structural-collapse|Mining & Collapse]]
-  - 🌍 [[Core Systems#territory--threat-level|Territory System]]
-  - 📦 [[Core Systems#intelligent-loot-system|Loot System]]
-  - 🧭 [[Core Systems#death--soul-recovery|Death System]]
+  - ⚡ [[Energy|Core-Systems#energy--stamina]]
+  - 🌑 [[Darkness|Core-Systems#true-darkness]]
+  - ⛏️ [[Mining & Collapse|Core-Systems#mining--structural-collapse]]
+  - 🌍 [[Territory System|Core-Systems#territory--threat-level]]
+  - 📦 [[Loot System|Core-Systems#intelligent-loot-system]]
+  - 🧭 [[Death System|Core-Systems#death--soul-recovery]]
 
 ---
 
 ### ⚙️ Administration
-- [[Command Reference|Command]]
-- [[Configuration Guide|Config Guide]]
+- [[Command|Command-Reference]]
+- [[Config Guide|Configuration-Guide]]
 - [[FAQ]]
 
 ---
