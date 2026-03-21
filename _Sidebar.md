@@ -17,8 +17,8 @@
 ---
 
 ### ⚙️ Administration
-- [[Commands|Command-Reference]]
-- [[Config Guide|Configuration-Guide]]
+- [[Commands|Commands]]
+- [[Config Guide|Config Guide]]
 - [[FAQ]]
 
 ---
