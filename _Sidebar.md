@@ -1,3 +1,5 @@
+
+
 ### ⛏️ Eroded World Wiki
 
 - [[Home]]
@@ -8,7 +10,7 @@
 ### 📘 Essentials
 - [[Core Systems]]
   - ⚡ [[Energy|Core-Systems#-energy--stamina]]
-  - 🌑 [[Darkness|Core-Systems#-death--soul-recovery)]]
+  - 🌑 [[Darkness|Core-Systems#-true-darkness]]
   - ⛏️ [[Mining & Collapse|Core-Systems#mining--structural-collapse]]
   - 🌍 [[Territory System|Core-Systems#territory--threat-level]]
   - 📦 [[Loot System|Core-Systems#intelligent-loot-system]]
