@@ -7,7 +7,7 @@
 
 ### 📘 Essentials
 - [[Core Systems]]
-  - ⚡ [[Energy|Core-Systems#-death--soul-recovery)]]
+  - ⚡ [[Energy|Core-Systems#-energy--stamina]]
   - 🌑 [[Darkness|Core-Systems#-death--soul-recovery)]]
   - ⛏️ [[Mining & Collapse|Core-Systems#mining--structural-collapse]]
   - 🌍 [[Territory System|Core-Systems#territory--threat-level]]
