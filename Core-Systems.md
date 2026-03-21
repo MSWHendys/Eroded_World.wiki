@@ -1,62 +1,70 @@
-# Core Systems
+# 🧠 Core Systems
 
-Eroded World is built on multiple interconnected systems.
-
----
-
-## ⚡ Energy
-
-Every action consumes energy:
-- sprinting
-- combat
-- crafting
-
-Low energy limits your abilities.
+Eroded World is built on multiple interconnected systems where every decision has a consequence. Your survival depends on how well you manage your resources and the environment.
 
 ---
 
-## 🌑 Darkness
+## ⚡ Energy & Stamina
+Energy is your primary resource for physical actions. It is managed by a server-authoritative system to ensure balanced gameplay.
 
-Darkness is real:
-- caves are nearly black
-- enemies can ambush you
-- light is essential
-
----
-
-## ⛏️ Mining & Collapse
-
-Mining affects stability:
-- too much mining → cave collapse
-- can spawn enemies
-
-Use support (wood beams).
+- **Actions:** Sprinting, combat (dodging), mining, and even crafting consume energy.
+- **States:**
+    - **Normal:** Full performance.
+    - **Tired:** Energy is low; regeneration starts to slow down.
+    - **Exhausted:** You receive **Mining Fatigue** and can no longer sprint.
+    - **Empty:** Your body collapses. You must wait for recovery or eat food.
+- **Recovery:** Regenerate energy by sleeping or consuming high-quality food.
 
 ---
 
-## 🌍 Territory System
+## 🌑 True Darkness
+Darkness in Eroded World is not just a lack of light; it is a physical barrier and a source of danger.
 
-The world tracks activity:
-- mining increases threat
-- areas become dangerous
-
----
-
-## 📦 Loot System
-- The system redefines the way you interact with chests and barrels in the world. It’s no longer just about random items, but about risk and magical protection.
-
-- Dynamic Eroded Loot: Upon first opening any naturally generated chest (in dungeons, villages), there is a 50% chance that "Eroded" content will be activated. If this occurs, the chest is immediately magically locked – it cannot be destroyed, and its contents are generated individually for the player.
-
-- Exploration Mechanics: If a chest does not contain Eroded loot, its magical protection vanishes after it has been searched, allowing you to mine it normally. This forces players to actually explore the interior instead of simply carrying away entire chests.
-
-- Admin & Dungeon Containers: Special chests placed by administrators or generated in key locations are indestructible and provide curated loot that scales with the danger of the given area.
-
-- Find Quality: Items found in these chests (tools, armor) often come with a pre-defined quality, directly affecting their durability and effectiveness from the moment they are first used.
+- **Zero Visibility:** Deep caves and moonless nights are nearly pitch black. Raising your brightness settings will not bypass this.
+- **Environmental Tension:** In complete darkness, you may hear a "heartbeat" effect, signaling that you are in a danger zone.
+- **Light is Life:** Always carry torches, lanterns, or flares. Exploring without a light source is almost certain suicide.
 
 ---
 
-## 🧭 Death System
+## ⛏️ Mining & Structural Collapse
+The earth is unstable. Aggressive mining without proper support will lead to environmental disasters.
 
-- death creates a chest
-- compass points to it
-- protection is temporary
+- **Instability:** Each block mined increases the local `miningScore`. High scores below **Y=50** trigger cave-ins.
+- **Collapse Warning:** Listen for creaking sounds and watch for falling dust—these are your last warnings to get out!
+- **Structural Support:** Use **Wood Logs** or blocks tagged as **Stabilizers** to reinforce your tunnels. Supported areas are immune to collapses.
+- **Hidden Threats:** Collapses can unearth buried "Eroded" monsters that have been trapped for centuries.
+
+---
+
+## 🌍 Territory & Threat Level
+The world tracks player activity at a 3x3 chunk resolution, creating a dynamic difficulty map.
+
+- **Threat Scaling:** Mining and pollution (from furnaces/machinery) increase the local Threat level.
+- **Ecosystem Decay:** High threat causes grass to die and leaves to wither.
+- **Mutated Mobs:** In high-threat areas, standard mobs are replaced by **Mutated Variants** (Forsaken, Eroded, Apocalypse) with higher health and resistance.
+- **Light Eaters:** Beware! Mutated mobs can actively extinguish your torches and lanterns.
+
+---
+
+## 📦 Intelligent Loot System
+The way you interact with containers has been completely redefined to encourage exploration over "looting and scooting."
+
+- **Dynamic Eroded Loot:** Naturally generated chests have a **50% chance** to contain Eroded Loot. 
+- **Magical Lock:** If a chest has Eroded Loot, it becomes **indestructible** and locked until searched.
+- **Exploration Reward:** If a chest is NOT an Eroded chest, its protection vanishes after you search it, allowing you to mine and move the container.
+- **Curated Gear:** Looted tools and armor often come with pre-defined **Quality Tiers**, giving you an immediate advantage or a desperate disadvantage.
+
+---
+
+## 🧭 Death & Soul Recovery
+Death is punishing but fair. Your items are not simply deleted; they are anchored to the world.
+
+- **Death Chests:** Upon death, your inventory is stored in a **Death Ender Chest** at your coordinates.
+- **Magical Seal:** Your remains are protected by a timer. Other players cannot access your chest until the protection expires.
+- **Return Compass:** You respawn with a soul-bound compass. It points to your remains across dimensions and even guides you through portals.
+- **Resurrection Trauma:** After respawning, your energy is depleted. You must recover before heading back into the fray.
+
+---
+<p align="center">
+  <em>"The world is not your enemy, but it is no longer your friend."</em>
+</p>
