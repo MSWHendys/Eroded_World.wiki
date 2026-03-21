@@ -12,7 +12,7 @@
   - ⛏️ [[Mining & Collapse|Core-Systems#mining--structural-collapse]]
   - 🌍 [[Territory System|Core-Systems#territory--threat-level]]
   - 📦 [[Loot System|Core-Systems#intelligent-loot-system]]
-  - 🧭 [[Death System|Core-Systems#death--soul-recovery]]
+  - 🧭 [[Death System|Death & Soul Recovery]]
 
 ---
 
