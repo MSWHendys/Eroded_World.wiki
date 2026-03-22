@@ -63,4 +63,6 @@ The following mods are part of the official Mcstoryworld experience, providing e
 ---
 
 > [!TIP]
-> **Support the Creator:** > The Eroded World mod is developed by **MSWHendys**. If you encounter any bugs or have suggestions, please report them on our official Discord via the website.
+> **Support & Bug Reports**
+> The **Eroded World** mod is developed by **MSWHendys**. If you encounter any bugs, have technical issues, or want to share your suggestions, please contact us at our official email:
+> 📬 **mcstoryworld@gmail.com**
