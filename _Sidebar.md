@@ -1,6 +1,7 @@
 ## ⛏️ Eroded World Wiki
 
 - [[Home]]
+- [[Server & Modpack Info]]
 - [[Getting Started]]
 
 ---
