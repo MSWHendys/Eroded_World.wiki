@@ -10,7 +10,7 @@ The **Eroded World** mod was specifically developed as the core gameplay experie
 > [!IMPORTANT]
 > **Join our community:**
 > 🌐 **Official Website:** [mcstoryworld.cz](https://mcstoryworld.cz)  
-> 📥 **Download Full Modpack:** [Click here to download](https://mcstoryworld.cz)
+> 📥 **Download Full Modpack:** [Click here to download](https://mcstoryworld.cz/#download)
 
 ---
 
