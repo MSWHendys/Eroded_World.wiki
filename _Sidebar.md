@@ -46,5 +46,5 @@
 <p align="center">
   <img src="https://mcstoryworld.cz/minecraft/mods/eroded_world_banner.png" width="140">
   <br>
-  <sub>v1.0.0-alpha.5</sub>
+  <sub>v1.0.0-alpha.6</sub>
 </p>
