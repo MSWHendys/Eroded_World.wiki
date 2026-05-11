@@ -23,7 +23,7 @@
 ## Administration
 
 - [Commands](Commands)
-- [Config Guide](Config-Guide)
+- [Configuration Guide](Configuration-Guide)
 - [Energy & Stamina Config](Energy-&-Stamina-Config)
 - [Crafting & Quality Config](Crafting-&-Quality-Config)
 - [Darkness & Atmosphere Config](Darkness-&-Atmosphere-Config)
