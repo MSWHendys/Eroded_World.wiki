@@ -1,77 +1,85 @@
-# 📜 Eroded World: Command Reference
+# Commands
 
-The primary command for the mod is `/eroded`. Most sub-commands require specific permission levels (OP level 2) or are intended for individual player customization.
+The main command root is:
 
----
-
-## 🛠 General Commands
-
-### `reload`
-- **Syntax:** `/eroded reload`
-- **Function:** Immediately reloads all configuration files from the disk.
-- **Use Case:** Use this after manually editing the `.json` config files (e.g., `energy.json`, `darkness.json`) to apply changes without restarting the server.
-- **Requirement:** Operator Level 2.
+```mcfunction
+/eroded
+```
 
 ---
 
-## 🖥 User Interface (UI)
+## Administration
 
-### `icon`
-- **Syntax:** `/eroded icon <position>`
-- **Function:** Changes the screen position of the Energy HUD (the lightning bolt icons).
-- **Available Positions:** - `left_down`
-    - `right_down`
-    - `center_down`
-    - `left_up`
-    - `right_up`
-    - `center_up`
-- **Use Case:** Allows players to move the energy bar so it doesn't overlap with other mods' UI elements or the mini-map.
-- **Requirement:** Available to all players.
+### `/eroded reload`
 
----
+Reloads Eroded World configuration and systems.
 
-## 🔊 Audio & Sound Tuning
+- Permission: OP level 2
+- Use after manually editing generated config files.
 
-### `sound volume`
-- **Syntax:** `/eroded sound volume <1-10>`
-- **Function:** Adjusts the master volume of the "Darkness Heartbeat" effect.
-- **Use Case:** If the heartbeat sound is too distracting or too quiet, players can tune it to their preference.
-- **Requirement:** Available to all players.
+### `/eroded chest`
 
-### `sound delay`
-- **Syntax:** `/eroded sound delay <1-10>`
-- **Function:** Adjusts the frequency (pause) between individual heartbeat sounds.
-- **Use Case:** Allows players to make the heartbeat pulse faster or slower for a better atmospheric experience.
-- **Requirement:** Available to all players.
+Gives the executing operator a pre-tagged Eroded Loot chest.
 
-### `sound info`
-- **Syntax:** `/eroded sound info`
-- **Function:** Displays your current volume and delay settings in the chat.
-- **Requirement:** Available to all players.
+- Permission: OP level 2
+- Useful for custom dungeons, events and admin-placed rewards.
 
-### `sound reset`
-- **Syntax:** `/eroded sound reset`
-- **Function:** Returns volume and delay settings to the mod's default values.
-- **Requirement:** Available to all players.
+### `/eroded energy <player> <amount>`
+
+Sets a player's energy to a specific value and immediately synchronizes it to the client.
+
+- Permission: OP level 2
+- Amount minimum: `0`
+
+Example:
+
+```mcfunction
+/eroded energy Steve 100
+```
 
 ---
 
-## 👑 Administrative Commands
+## Player UI
 
-### `chest`
-- **Syntax:** `/eroded chest`
-- **Function:** Grants the player a special **Admin Loot Chest**.
-- **Use Case:** This chest is pre-tagged. When placed by an admin, it is automatically indestructible and will generate high-tier "Eroded Loot" for players who find it. Ideal for creating custom dungeons.
-- **Requirement:** Operator Level 2.
+### `/eroded icon <position>`
+
+Changes the Energy HUD position.
+
+Available positions:
+
+- `left_down`
+- `right_down`
+- `center_down`
+- `left_up`
+- `right_up`
+- `center_up`
 
 ---
 
-## 🔍 Debugging & Technical
+## Darkness heartbeat tuning
 
-### `Darkness Debug` (Keybind)
-- **Default Key:** `F6`
-- **Function:** Toggles the **Darkness Debug Overlay**.
-- **Information Displayed:** - Eye Adaptation alpha
-    - Local Light levels (Block/Sky)
-    - Final darkness transparency
-- **Use Case:** Essential for testing how the "True Darkness" system reacts to different light sources or biomes.
+### `/eroded sound volume <1-10>`
+
+Changes heartbeat volume.
+
+### `/eroded sound delay <1-10>`
+
+Changes heartbeat delay/frequency.
+
+### `/eroded sound info`
+
+Shows current heartbeat tuning.
+
+### `/eroded sound reset`
+
+Resets heartbeat tuning to default values.
+
+A short cooldown prevents players from spam-changing these values.
+
+---
+
+## Debug keybind
+
+The client registers an Eroded debug keybind. By default the wiki uses **F6**, but players can change keybinds in Minecraft controls.
+
+Debug overlays can show darkness and territory information useful for testing.
