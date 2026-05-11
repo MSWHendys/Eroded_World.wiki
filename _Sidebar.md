@@ -9,7 +9,7 @@
 ## Essentials
 
 - [Core Systems](Core-Systems)
-- [Energy & Stamina](Energy)
+- [Energy & Stamina](Energy-&-Stamina)
 - [Crafting & Quality](Crafting-&-Quality)
 - [Darkness](Darkness)
 - [Mining & Collapse](Mining-&-Collapse)
