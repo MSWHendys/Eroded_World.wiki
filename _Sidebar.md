@@ -2,7 +2,7 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
-- [Server & Modpack Info](Server-&-Modpack-Info)
+- [Server & Modpack Information](Server-&-Modpack-Information)
 
 ---
 
