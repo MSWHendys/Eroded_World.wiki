@@ -1,5 +1,3 @@
-# Loot System
-
 The Eroded Loot system makes exploration containers more meaningful.
 
 ---
