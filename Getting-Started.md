@@ -2,7 +2,7 @@ The world of **Eroded World** is unforgiving. Your first few minutes are crucial
 
 ---
 
-## 🛡️ The Spawn (Safe Zone)
+## The Spawn (Safe Zone)
 The area around the world spawn is protected by **Spawn Sovereignty**. 
 
 - **Sanctuary:** Hostile mobs cannot spawn here and are physically repelled from entering.
