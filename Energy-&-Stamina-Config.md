@@ -1,5 +1,3 @@
-# Energy & Stamina Config
-
 File:
 
 ```text
