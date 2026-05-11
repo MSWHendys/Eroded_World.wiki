@@ -1,5 +1,3 @@
-# Death System
-
 Death in Eroded World is punishing, but not random deletion. The system creates a protected recovery objective.
 
 ---
