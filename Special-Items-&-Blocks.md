@@ -1,5 +1,3 @@
-# Special Items & Blocks
-
 This page lists important custom Eroded World content and its gameplay role.
 
 ---
