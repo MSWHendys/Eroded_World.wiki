@@ -1,5 +1,3 @@
-# Crafting & Quality
-
 Crafting is not only a recipe system. In Eroded World, crafting can cost energy, grant CG progress and apply quality to the result.
 
 ---
