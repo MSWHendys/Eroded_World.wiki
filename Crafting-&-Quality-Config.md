@@ -1,5 +1,3 @@
-# Crafting & Quality Config
-
 File:
 
 ```text
