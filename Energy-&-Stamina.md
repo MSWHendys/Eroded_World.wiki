@@ -1,5 +1,3 @@
-# Energy & Stamina
-
 Energy is the main resource that limits what the player can safely do.
 
 ---
