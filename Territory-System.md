@@ -1,5 +1,3 @@
-# Territory System
-
 The Territory System is the memory of the world. It tracks how players affect local areas and feeds that data into threat, ecosystem and mob behavior.
 
 ---
