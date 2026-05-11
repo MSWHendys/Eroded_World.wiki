@@ -1,5 +1,3 @@
-# 🟢 Getting Started
-
 The world of **Eroded World** is unforgiving. Your first few minutes are crucial for your long-term survival.
 
 ---
@@ -13,7 +11,7 @@ The area around the world spawn is protected by **Spawn Sovereignty**.
 
 ---
 
-## ⚠️ Beyond the Border (The Wilderness)
+## Beyond the Border (The Wilderness)
 Once you step outside the protected spawn radius, the mod's core systems activate:
 
 - **Environmental Reaction:** The world starts tracking your activity. Every block you mine and every furnace you light contributes to the local **Threat Level**.
@@ -22,7 +20,7 @@ Once you step outside the protected spawn radius, the mod's core systems activat
 
 ---
 
-## 💡 Survival Tips for Beginners
+## Survival Tips for Beginners
 
 1. **Light is Life:** Never, under any circumstances, leave spawn without torches or a lantern. 
 2. **Watch the Ground:** If you see grass turning into dirt or podzol, the area is heavily **Eroded**. Expect stronger, mutated monsters and a higher risk of cave-ins.
