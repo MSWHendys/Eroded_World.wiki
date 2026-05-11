@@ -1,50 +1,39 @@
-## ⛏️ Eroded World Wiki
+## Eroded World Wiki
 
-- [[Home]]
-- [[Server & Modpack Info]]
-- [[Getting Started]]
-
----
-
-## 📘 Essentials
-
-<details>
-<summary><strong>[[Core Systems]]</strong></summary>
-
-- ⚡ [[Energy|Core-Systems#energy--stamina]]
-- 🌑 [[Darkness|Core-Systems#true-darkness]]
-- ⛏️ [[Mining & Collapse|Core-Systems#mining--structural-collapse]]
-- 🌍 [[Territory System|Core-Systems#territory--threat-level]]
-- 📦 [[Loot System|Core-Systems#intelligent-loot-system]]
-- 🧭 [[Death System|Core-Systems#death--soul-recovery]]
-
-</details>
+- [Home](Home)
+- [Getting Started](Getting-Started)
+- [Server & Modpack Info](Server-&-Modpack-Info)
 
 ---
 
-## ⚙️ Administration
+## Essentials
 
-- [[Commands]]
-
-<details>
-<summary><strong>[[Configuration Guides|Config Guide]]</strong></summary>
-
-- ⚔️ [[Combat & Movement|Combat-&-Movement-Config]]
-- 🛠️ [[Crafting & Quality|Crafting-&-Quality-Config]]
-- 🌑 [[Darkness & Atmosphere|Darkness-&-Atmosphere-Config]]
-- 🧭 [[Death & Soul Recovery|Death-&-Soul-Recovery-Config]]
-- ⚡ [[Energy & Stamina|Energy-&-Stamina-Config]]
-- 📦 [[Loot System Config|Loot-System-Config]]
-- 🌍 [[Territory & Ecosystem|Territory-&-Ecosystem-Config]]
-
-</details>
-
-- [[FAQ]]
+- [Core Systems](Core-Systems)
+- [Energy & Stamina](Energy)
+- [Crafting & Quality](Crafting-&-Quality)
+- [Darkness](Darkness)
+- [Mining & Collapse](Mining-&-Collapse)
+- [Territory System](Territory-System)
+- [Loot System](Loot-System)
+- [Death System](Death-System)
+- [Special Items & Blocks](Special-Items-&-Blocks)
 
 ---
 
-<p align="center">
-  <img src="https://mcstoryworld.cz/minecraft/mods/eroded_world_banner.png" width="140">
-  <br>
-  <sub>v1.0.0-alpha.6</sub>
-</p>
+## Administration
+
+- [Commands](Commands)
+- [Config Guide](Config-Guide)
+- [Energy & Stamina Config](Energy-&-Stamina-Config)
+- [Crafting & Quality Config](Crafting-&-Quality-Config)
+- [Darkness & Atmosphere Config](Darkness-&-Atmosphere-Config)
+- [Territory & Ecosystem Config](Territory-&-Ecosystem-Config)
+- [Death & Soul Recovery Config](Death-&-Soul-Recovery-Config)
+- [Combat & Movement Config](Combat-&-Movement-Config)
+- [Loot System Config](Loot-System-Config)
+- [FAQ](FAQ)
+
+---
+
+Development build: **1.0.0-beta.1**  
+Minecraft: **Fabric 1.21.8 / Java 21**
