@@ -1,5 +1,3 @@
-# Darkness
-
 Darkness in Eroded World is a survival condition. It is meant to make caves, nights and low-light environments dangerous even when players try to bypass vanilla brightness.
 
 ---
