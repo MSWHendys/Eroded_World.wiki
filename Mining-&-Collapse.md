@@ -1,5 +1,3 @@
-# Mining & Collapse
-
 Mining is dangerous because the world tracks underground pressure. The more players mine in the same territory, the more unstable it can become.
 
 ---
