@@ -1,5 +1,3 @@
-# Configuration Guide
-
 Eroded World uses Cloth Config / AutoConfig and generates JSON configuration files under:
 
 ```text
