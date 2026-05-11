@@ -1,5 +1,3 @@
-# Core Systems
-
 **Eroded World** is built around several interconnected survival systems.  
 Every major action has a cost, and the world reacts to how players move, mine, fight, craft, explore, and survive.
 
