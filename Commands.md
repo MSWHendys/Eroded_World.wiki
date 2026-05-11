@@ -1,5 +1,3 @@
-# Commands
-
 The main command root is:
 
 ```mcfunction
