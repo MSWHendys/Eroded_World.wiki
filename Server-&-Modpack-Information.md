@@ -1,5 +1,3 @@
-# Server & Modpack Information
-
 **Eroded World** was created as the core gameplay mod for the official **Mcstoryworld.cz** Minecraft server.
 
 The server uses a curated Fabric modpack to make sure all players share the same gameplay systems, world generation, recipes, blocks, items, and client-side experience. For the best and safest setup, players should download the full modpack from the official website instead of installing the required mods manually.
