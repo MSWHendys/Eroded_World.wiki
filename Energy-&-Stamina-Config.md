@@ -1,3 +1,5 @@
+# energy.json
+
 File:
 
 ```text
@@ -6,67 +8,105 @@ config/ErodedWorld/energy.json
 
 ---
 
-## Server
+## Server: global
 
 | Setting | Default | Meaning |
 |---|---:|---|
-| `enabled` | `true` | Enables the energy system. |
-| `core.maxEnergy` | `100` | Maximum energy. |
-| `core.energyPerSegment` | `1` | HUD / segment unit. |
-| `core.blockWorkAtZero` | `true` | Blocks work at zero energy. |
-| `core.miningCost` | `0.001` | Mining energy cost factor. |
-| `regen.passiveRegenEnabled` | `true` | Enables passive regeneration. |
-| `regen.regenIntervalSeconds` | `15` | Passive regen interval. |
-| `sleep.sleepRestoresFull` | `true` | Sleeping restores full energy. |
-| `fatigueWhenExhausted` | `true` | Applies fatigue when exhausted. |
-| `adrenalineShot.immunitySeconds` | `120` | Energy Stabilizer immunity duration. |
+| `server.enabled` | `true` | Enables or disables the server-side Energy system. |
+| `server.fatigueWhenExhausted` | `true` | Applies fatigue effects when the player becomes exhausted. |
 
 ---
 
-## Food recovery
+## Server: core
 
 | Setting | Default | Meaning |
 |---|---:|---|
-| `food.fruitBase` | `2` | Base energy restored by fruit-type food. |
-| `food.vegetableBase` | `2` | Base energy restored by vegetable-type food. |
-| `food.grainBase` | `3` | Base energy restored by grain or bread-like food. |
-| `food.meatBase` | `4` | Base energy restored by meat-type food. |
-| `food.fishBase` | `3` | Base energy restored by fish-type food. |
-| `food.mealBase` | `6` | Base energy restored by full meal-type food. |
-| `food.rawMultiplier` | `0.6` | Multiplier applied to raw or uncooked food. |
-| `food.cookedMultiplier` | `1.2` | Multiplier applied to cooked food. |
-| `food.processedMultiplier` | `1.5` | Multiplier applied to processed or prepared food. |
-| `food.specialMultiplier` | `2.0` | Multiplier applied to special, rare, or high-value food. |
-| `food.dangerousEnergyPenalty` | `4` | Energy penalty applied when consuming dangerous or harmful food. |
+| `server.core.maxEnergy` | `100` | Maximum amount of energy a player can have. |
+| `server.core.energyPerSegment` | `1` | Amount of energy represented by one HUD segment or internal display unit. |
+| `server.core.blockWorkAtZero` | `true` | Blocks selected work-related actions when the player reaches zero energy. |
+| `server.core.miningCost` | `0.001` | Energy cost applied while mining. |
 
 ---
 
-## Thresholds
+## Server: energy thresholds
 
 | Setting | Default | Meaning |
 |---|---:|---|
-| `thresholds.emptyPercent` | `1` | Energy percentage at or below which the player is considered empty. |
-| `thresholds.exhaustedPercent` | `25` | Energy percentage at or below which the player becomes exhausted. |
-| `thresholds.tiredPercent` | `51` | Energy percentage at or below which the player becomes tired. |
-| `hudThresholds.greenFromPercent` | `51` | HUD becomes green from this energy percentage and above. |
-| `hudThresholds.yellowFromPercent` | `35` | HUD becomes yellow from this energy percentage and above. |
-| `hudThresholds.orangeFromPercent` | `25` | HUD becomes orange from this energy percentage and above. |
-| `hudThresholds.blinkBelowPercent` | `20` | HUD starts blinking below this energy percentage. |
+| `server.thresholds.emptyPercent` | `1.0` | Energy percentage at or below which the player is considered empty. |
+| `server.thresholds.exhaustedPercent` | `25.0` | Energy percentage at or below which the player is considered exhausted. |
+| `server.thresholds.tiredPercent` | `51.0` | Energy percentage at or below which the player is considered tired. |
 
 ---
 
-## Client HUD
+## Server: HUD thresholds
 
 | Setting | Default | Meaning |
 |---|---:|---|
-| `client.hud.energyHudEnabled` | `true` | Enables or disables the client-side Energy HUD. |
-| `client.hud.showHudWhenFull` | `false` | If enabled, the Energy HUD remains visible even when energy is full. |
-| `client.hud.numberEnergyFlashes` | `10` | Number of warning flashes shown when energy changes or becomes low. |
-| `client.hud.hudPosition` | `LEFT_DOWN` | Default position of the Energy HUD on the screen. |
-| `client.hud.hudMargin` | `6` | Screen margin used when placing the Energy HUD. |
-| `client.hud.posIconHUD_Y` | `15` | Vertical offset for the HUD icon. |
-| `client.hud.posTextHUD_Y` | `40` | Vertical offset for the HUD text. |
-| `client.hud.warningMessageTime` | `60` | Duration of energy warning messages, in ticks. `20` ticks = 1 second. |
+| `server.hudThresholds.greenFromPercent` | `51.0` | Energy percentage from which the HUD uses the green state. |
+| `server.hudThresholds.yellowFromPercent` | `35.0` | Energy percentage from which the HUD uses the yellow state. |
+| `server.hudThresholds.orangeFromPercent` | `25.0` | Energy percentage from which the HUD uses the orange state. |
+| `server.hudThresholds.blinkBelowPercent` | `20.0` | Energy percentage below which the HUD starts blinking. |
+
+---
+
+## Server: regeneration and sleep
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `server.regen.passiveRegenEnabled` | `true` | Enables passive energy regeneration. |
+| `server.regen.regenIntervalSeconds` | `15` | Interval in seconds between passive energy regeneration ticks. |
+| `server.sleep.sleepRestoresFull` | `true` | Restores energy to full when the player sleeps. |
+
+---
+
+## Server: food energy
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `server.food.fruitBase` | `2` | Base energy value for fruit-type foods. |
+| `server.food.vegetableBase` | `2` | Base energy value for vegetable-type foods. |
+| `server.food.grainBase` | `3` | Base energy value for grain-type foods. |
+| `server.food.meatBase` | `4` | Base energy value for meat-type foods. |
+| `server.food.fishBase` | `3` | Base energy value for fish-type foods. |
+| `server.food.mealBase` | `6` | Base energy value for complete meal-type foods. |
+| `server.food.rawMultiplier` | `0.6` | Energy multiplier applied to raw food. |
+| `server.food.cookedMultiplier` | `1.2` | Energy multiplier applied to cooked food. |
+| `server.food.processedMultiplier` | `1.5` | Energy multiplier applied to processed food. |
+| `server.food.specialMultiplier` | `2.0` | Energy multiplier applied to special food. |
+| `server.food.dangerousEnergyPenalty` | `4` | Energy penalty applied to dangerous or harmful food. |
+
+---
+
+## Server: adrenaline shot
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `server.adrenalineShot.immunitySeconds` | `120` | Duration of adrenaline shot immunity in seconds. |
+
+---
+
+## Server: collapse and warnings
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `server.collapse.collapseDelayMs` | `5000` | Delay in milliseconds before collapse behavior is triggered after energy depletion. |
+| `server.warnings.warningsEnabled` | `true` | Enables energy warning messages. |
+| `server.warnings.warningCooldownMs` | `1500` | Cooldown in milliseconds between energy warning messages. |
+
+---
+
+## Client: HUD
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `client.hud.energyHudEnabled` | `true` | Enables or disables the Energy HUD. |
+| `client.hud.showHudWhenFull` | `false` | Shows the Energy HUD even when energy is full. |
+| `client.hud.numberEnergyFlashes` | `10` | Number of visual flashes used for energy warning feedback. |
+| `client.hud.hudPosition` | `LEFT_DOWN` | Position of the Energy HUD on the screen. |
+| `client.hud.hudMargin` | `6` | Margin between the Energy HUD and the screen edge. |
+| `client.hud.posIconHUD_Y` | `15` | Vertical offset of the HUD icon. |
+| `client.hud.posTextHUD_Y` | `40` | Vertical offset of the HUD text. |
+| `client.hud.warningMessageTime` | `60` | Duration of energy warning messages in ticks. 20 ticks = 1 second. |
 
 ---
 > [!NOTE]
