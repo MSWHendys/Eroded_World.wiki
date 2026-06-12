@@ -1,3 +1,5 @@
+# death.json
+
 File:
 
 ```text
@@ -6,24 +8,82 @@ config/ErodedWorld/death.json
 
 ---
 
-## Compass
+## Death chest
 
 | Setting | Default | Meaning |
 |---|---:|---|
-| `compass.heartbeat.minInterval` | `40` | Minimum interval between Death Compass heartbeat pulses, in ticks. `40` ticks = 2 seconds. |
-| `compass.heartbeat.maxInterval` | `120` | Maximum interval between Death Compass heartbeat pulses, in ticks. `120` ticks = 6 seconds. |
-| `compass.heartbeat.dropCleanupRadius` | `2.5` | Radius around the death location used to detect when the player is close enough for compass/drop cleanup logic. |
-| `compass.stress.minDistance` | `8.0` | Distance at which compass stress is considered very high because the player is close to the death location. |
-| `compass.stress.maxDistance` | `128.0` | Distance at which compass stress is considered low because the player is far from the death location. |
-| `compass.client.heartbeatCooldown` | `100` | Client-side cooldown for compass heartbeat effects, in ticks. `100` ticks = 5 seconds. |
+| `chest.protectionTicks` | `6000` | Duration of death chest protection in ticks. 20 ticks = 1 second. |
 
 ---
 
-## Chest
+## Death protection timing
 
 | Setting | Default | Meaning |
 |---|---:|---|
-| `chest.protectionTicks` | `6000` | Base protection time for a Death Ender Chest, in ticks. `6000` ticks = 5 minutes. |
+| `protection.distanceBased` | `true` | Enables distance-based death chest protection time. |
+| `protection.minMinutes` | `3` | Minimum protection time in minutes. |
+| `protection.maxMinutes` | `20` | Maximum protection time in minutes. |
+| `protection.minutesPerBlock` | `0.01` | Additional protection time added per block of distance. |
+| `protection.useSpawnIfNoBed` | `true` | Uses world spawn as the fallback position if the player has no bed. |
+
+---
+
+## Respawn protection
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `respawnProtection.enabled` | `true` | Enables temporary player protection after respawn. |
+| `respawnProtection.durationTicks` | `600` | Duration of respawn protection in ticks. 20 ticks = 1 second. |
+| `respawnProtection.clearTargetRadius` | `12.0` | Radius in blocks where nearby mobs may lose the respawned player as a target. |
+| `respawnProtection.preventDamage` | `true` | Prevents damage to the player while respawn protection is active. |
+| `respawnProtection.clearMobTargets` | `true` | Clears nearby mob targets after the player respawns. |
+| `respawnProtection.cancelOnAttack` | `true` | Cancels respawn protection if the player attacks. |
+| `respawnProtection.showMessage` | `true` | Shows a message when respawn protection is applied. |
+
+---
+
+## Compass: heartbeat
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `compass.heartbeat.minInterval` | `40` | Minimum interval between death compass heartbeat pulses. |
+| `compass.heartbeat.maxInterval` | `120` | Maximum interval between death compass heartbeat pulses. |
+| `compass.heartbeat.dropCleanupRadius` | `2.5` | Radius used to clean up duplicate or dropped death compasses. |
+
+---
+
+## Compass: stress
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `compass.stress.minDistance` | `8.0` | Distance where compass stress is strongest. |
+| `compass.stress.maxDistance` | `128.0` | Distance where compass stress is weakest. |
+
+---
+
+## Compass: darkness break
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `compass.darknessBreak.enabled` | `true` | Enables the death compass ability to temporarily reduce darkness. |
+| `compass.darknessBreak.durationTicks` | `160` | Duration of the darkness break effect in ticks. 20 ticks = 1 second. |
+| `compass.darknessBreak.cooldownTicks` | `600` | Cooldown between darkness break activations in ticks. |
+| `compass.darknessBreak.maxDarkness` | `0.25` | Maximum darkness strength allowed while the effect is active. |
+| `compass.darknessBreak.requireValidTarget` | `true` | Requires a valid death target before the darkness break effect can activate. |
+
+---
+
+## Compass weapon
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| `compassWeapon.enabled` | `true` | Enables using the death compass as a weapon. |
+| `compassWeapon.damage` | `8.0` | Damage dealt by the death compass. |
+| `compassWeapon.cooldownTicks` | `13` | Attack cooldown for the death compass in ticks. |
+| `compassWeapon.damageHostileMobs` | `true` | Allows the compass weapon to damage hostile mobs. |
+| `compassWeapon.damagePlayers` | `true` | Allows the compass weapon to damage players. |
+| `compassWeapon.damageOtherLivingEntities` | `false` | Allows the compass weapon to damage other living entities. |
+| `compassWeapon.requireActiveDeathMemory` | `true` | Requires an active death memory before the compass can be used as a weapon. |
 
 ---
 
@@ -31,21 +91,9 @@ config/ErodedWorld/death.json
 
 | Setting | Default | Meaning |
 |---|---:|---|
-| `hologram.rotationSpeed` | `3.0` | Controls how fast the death chest hologram or visual marker rotates. |
-| `hologram.bobbingSpeed` | `0.1` | Controls how quickly the hologram moves up and down. |
-| `hologram.bobbingAmplitude` | `0.05` | Controls how far the hologram moves up and down while bobbing. |
-
----
-
-## Protection scaling
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `protection.distanceBased` | `true` | Enables distance-based protection time for Death Ender Chests. |
-| `protection.minMinutes` | `3` | Minimum protection duration in minutes. |
-| `protection.maxMinutes` | `20` | Maximum protection duration in minutes. |
-| `protection.minutesPerBlock` | `0.01` | Additional protection time added per block of distance from the respawn point. |
-| `protection.useSpawnIfNoBed` | `true` | Uses world spawn as the reference point if the player has no valid bed or respawn anchor. |
+| `hologram.rotationSpeed` | `3.0` | Rotation speed of the death hologram. |
+| `hologram.bobbingSpeed` | `0.1` | Bobbing speed of the death hologram. |
+| `hologram.bobbingAmplitude` | `0.05` | Vertical bobbing amplitude of the death hologram. |
 
 ---
 > [!NOTE]
