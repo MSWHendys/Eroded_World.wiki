@@ -13,7 +13,7 @@ Welcome to the official documentation for **Eroded World**.
 ## Current Version
 
 ```text
-Eroded World 1.1.0_1.21.6-1.21.8_rc.1
+Eroded World 1.1.0_1.21.6-1.21.8
 ```
 
 Supported Minecraft versions:
