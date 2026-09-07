@@ -1,49 +1,23 @@
-Mining is dangerous because the world tracks underground pressure. The more players mine in the same territory, the more unstable it can become.
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Mining &amp; Collapse</h1><p>Mining is not only a source of resources.</p><p>Eroded World remembers how heavily an area has been excavated. Repeated mining in the same territory gradually makes underground work more dangerous and can eventually trigger a cave collapse.</p><p>The cave-collapse system is separate from the player's <strong>Energy</strong> system, although both systems react to mining.</p><hr><h1>Territory Cells</h1><p>Environmental territory is divided into cells.</p><p>Each cell covers:</p><pre><code class="language-text">3 × 3 chunks
+</code></pre><p>Mining anywhere inside the same cell contributes to the state of that entire cell.</p><p>This means repeatedly extending a mine within the same 3×3 chunk area continues to build local mining pressure even when the player moves between individual chunks.</p><hr><h1>Mining Score</h1><p>Cave collapses use a dedicated value called:</p><pre><code class="language-text">miningScore
+</code></pre><p>Every player-broken block in the territory cell increases this score.</p><p>Default cave-collapse threshold:</p><pre><code class="language-text">250
+</code></pre><p>Until the cell reaches the configured threshold, mining cannot trigger a cave collapse.</p><p>Default:</p><pre><code class="language-json">"miningThreshold": 250
+</code></pre><p>Once the threshold has been reached, subsequent block breaking underground can roll a collapse chance.</p><blockquote><p>[!IMPORTANT]<br><code inline="">miningScore</code> is not the same value as the decaying mining pressure used by the Territory Threat system.</p></blockquote><hr><h1>Mining Score vs Mining Pressure</h1><p>The territory system tracks two related mining values.</p><h2><code inline="">miningScore</code></h2><p>Used primarily for cave-collapse eligibility.</p><ul><li><p>increases as players break blocks,</p></li><li><p>determines when collapses become possible,</p></li><li><p>determines the collapse chance tier,</p></li><li><p>currently does <strong>not automatically decay</strong>.</p></li></ul><h2>Mining pressure</h2><p>Used as part of the Territory Threat calculation.</p><p>Mining activity increases this pressure, and some blocks contribute additional values.</p><p>Examples include:</p><ul><li><p>ores,</p></li><li><p>overworld base stone,</p></li><li><p>Nether base stone.</p></li></ul><p>This value gradually decays over time.</p><p>Because these are separate systems, leaving a mine alone can reduce its current Territory Threat, but it does not currently reset its accumulated cave-collapse <code inline="">miningScore</code>.</p><hr><h1>When can a collapse happen?</h1><p>A cave collapse is checked after a player breaks a block.</p><p>With the default configuration, all of the following must be true:</p><ol><li><p>the Territory system is enabled,</p></li><li><p>Cave Collapse is enabled,</p></li><li><p>the broken block is at <strong>Y 50 or below</strong>,</p></li><li><p>the territory cell has reached at least <strong>250 miningScore</strong>,</p></li><li><p>the collapse cooldown has expired,</p></li><li><p>the random collapse roll succeeds,</p></li><li><p>the collapse is not prevented by an overhead stabilizer or a held Warding Lamp.</p></li></ol><p>Default values:</p><pre><code class="language-json">"caveCollapseEnabled": true,
+"miningThreshold": 250,
+"collapseCooldownMs": 3000,
+"collapseMaxY": 50
+</code></pre><hr><h1>Collapse Depth</h1><p>The default maximum Y level is:</p><pre><code class="language-text">Y 50
+</code></pre><p>Blocks broken above this level do not trigger cave-collapse checks.</p><p>Blocks broken at:</p><pre><code class="language-text">Y 50 or below
+</code></pre><p>can trigger a collapse once the other requirements are satisfied.</p><p>This makes deep mining significantly more dangerous than surface construction.</p><hr><h1>Collapse Chance</h1><p>Reaching <code inline="">miningThreshold</code> does not guarantee an immediate collapse.</p><p>Each eligible block break rolls a probability based on the accumulated <code inline="">miningScore</code>.</p><p>Default tiers:</p>
+Mining Score | Default chance
+-- | --
+250–499 | 8%
+500–999 | 18%
+1000+ | 35%
 
----
-
-## Instability
-
-Mining contributes to local `miningScore`. When the score exceeds configured limits and other conditions are met, the area can trigger a cave collapse.
-
-Important defaults:
-
-- `miningThreshold`: `150`
-- `collapseMaxY`: `50`
-- `collapseCooldownMs`: `3000`
-- `stabilizerRadius`: `4`
-
----
-
-## Collapse chance
-
-The default collapse chances are tiered:
-
-| Threat range | Default chance |
-|---|---:|
-| Low | 0.08 |
-| Mid | 0.18 |
-| High | 0.35 |
-
-A collapse can also spawn hostile mobs using `collapseMobSpawnChance`.
-
----
-
-## Stabilizers
-
-Supported tunnels are safer. Stabilizer logic checks nearby stabilizer blocks within the configured radius. Logs and tagged stabilizer blocks are intended as tunnel supports.
-
-Basic mining advice:
-
-- do not remove every support block,
-- place supports before long mining sessions,
-- leave dangerous areas to calm down,
-- avoid repeated mining in the same 3×3 chunk cell.
-
----
-
-## Warding Lamp interaction
-
-The lamp can help hold back a collapse according to the current gameplay logic and localization. It should be treated as an emergency countermeasure, not as a replacement for proper support.
-
-See [Territory & Ecosystem Config](Territory-&-Ecosystem-Config).
+<p>These settings are located in:</p><pre><code class="language-text">config/ErodedWorld/territory.json
+</code></pre><p>For the complete configuration reference, see:</p><p>[[Territory &amp; Ecosystem Config]]</p><p>For Energy consumed while mining, see:</p><p>[[Energy &amp; Stamina]]</p><p>and:</p><p>[[Energy &amp; Stamina Config]]</p></body></html><!--EndFragment-->
+</body>
+</html>
