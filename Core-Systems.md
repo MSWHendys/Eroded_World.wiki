@@ -1,340 +1,40 @@
-**Eroded World** is built around several interconnected survival systems.  
-Every major action has a cost, and the world reacts to how players move, mine, fight, craft, explore, and survive.
-
-This page provides a high-level overview of the main gameplay pillars. For deeper explanations, see the related Wiki pages linked at the bottom.
-
----
-
-## Energy & Stamina
-
-Energy is one of the most important survival resources in **Eroded World**.  
-It represents the player's physical condition and limits how aggressively they can sprint, fight, mine, craft, and recover.
-
-The energy system is server-authoritative, meaning the server controls the real energy values and synchronizes them to the client HUD.
-
-### Main effects
-
-- **Sprinting** drains energy over time.
-- **Mining and physical actions** may consume energy.
-- **Crafting and special mechanics** can interact with energy.
-- **Combat movement**, such as dodging, depends on available energy.
-- Low energy affects player performance and survival safety.
-
-### Energy states
-
-- **Normal**  
-  The player can move, sprint, fight, mine, and recover normally.
-
-- **Tired**  
-  Energy is getting low. The player is still functional, but recovery and survival pressure become more noticeable.
-
-- **Exhausted**  
-  The player is heavily weakened. Sprinting may be restricted and negative effects such as Mining Fatigue may apply.
-
-- **Empty / Collapse**  
-  The body gives out. The player must recover before continuing safely.
-
-### Recovery
-
-Energy can recover through configured survival actions such as:
-
-- resting,
-- sleeping,
-- eating food,
-- using special recovery items,
-- natural regeneration over time.
-
-Some items, such as **Energy Drink** or **Adrenaline Shot**, are designed to help in emergencies, but they should not be treated as a permanent solution.
-
-> [!WARNING]
-> Running out of energy underground or inside high-threat territory can easily turn a normal expedition into a death trap.
-
----
-
-## True Darkness
-
-Darkness in **Eroded World** is not only visual.  
-It is a gameplay system that makes unlit areas dangerous and forces players to respect light as a survival tool.
-
-### What darkness does
-
-- Deep caves and poorly lit areas become significantly harder to navigate.
-- The client can display darkness overlays and atmospheric visual effects.
-- The player may experience fear-like feedback such as heartbeat tension.
-- Hostile behavior can become more dangerous in dark environments.
-- Some enemies may react to light or try to escape from it.
-
-### Light matters
-
-Players are expected to prepare before entering caves or abandoned areas.
-
-Recommended light sources include:
-
-- torches,
-- lanterns,
-- temporary light sources,
-- special Eroded World items,
-- protected or reinforced base lighting.
-
-> [!TIP]
-> In Eroded World, light is not decoration. It is part of your survival equipment.
-
----
-
-## Mining & Structural Collapse
-
-The underground is unstable.  
-Mining too aggressively can weaken the area and increase the risk of a cave collapse.
-
-The system tracks mining activity in the surrounding territory. As players mine, the local area can accumulate mining pressure. When the pressure becomes too high, unstable underground areas may collapse.
-
-### Collapse risk
-
-Collapse danger can be influenced by:
-
-- how much mining happened nearby,
-- local territory pressure,
-- depth,
-- threat level,
-- nearby stabilizing blocks,
-- server configuration.
-
-### Collapse warnings
-
-Before a collapse happens, players may receive warning signs such as:
-
-- sounds,
-- particles,
-- falling dust,
-- unstable atmosphere,
-- sudden environmental feedback.
-
-These warnings should be taken seriously. They are often the last chance to leave the area.
-
-### Structural support
-
-Some blocks can protect tunnels from collapse if they are recognized as stabilizers.
-
-Examples may include:
-
-- logs,
-- support-like blocks,
-- blocks tagged by the mod or modpack as stabilizers.
-
-> [!IMPORTANT]
-> Supported mining areas are much safer. Unsupported deep mining is intentionally risky.
-
-### Hidden threats
-
-Cave collapses are not only environmental hazards.  
-Depending on configuration and local danger, collapse events may also expose or attract hostile threats.
-
----
-
-## Territory & Threat Level
-
-The world remembers what players do.
-
-**Eroded World** tracks player activity across larger territory cells based on chunks. These cells store environmental pressure such as mining activity and threat.
-
-This creates a dynamic difficulty map where frequently disturbed areas become more dangerous over time.
-
-### What increases pressure
-
-Territory pressure may increase through actions such as:
-
-- mining,
-- repeated underground activity,
-- environmental disturbance,
-- pollution-like systems,
-- dangerous events,
-- local player activity.
-
-### What threat can affect
-
-High-threat areas may influence:
-
-- mob danger,
-- environmental decay,
-- cave collapse risk,
-- hostile spawn behavior,
-- darkness pressure,
-- local survival difficulty.
-
-### Ecosystem decay
-
-In heavily disturbed areas, the environment may begin to look damaged or corrupted.
-
-Possible effects include:
-
-- grass degradation,
-- leaf decay,
-- visual environmental changes,
-- harsher atmosphere,
-- stronger feeling of world erosion.
-
-### Mutated mobs
-
-In dangerous territory, ordinary hostile mobs may become more threatening.
-
-Mutated or special variants can have improved stats, stronger behavior, or unique interactions with the environment.
-
-Some dangerous mobs may also interact with light sources, making caves and abandoned areas even less safe.
-
-> [!WARNING]
-> If an area becomes too dangerous, leaving it alone for a while may be safer than pushing deeper.
-
----
-
-## Intelligent Loot System
-
-Loot in **Eroded World** is designed to support exploration and progression.
-
-Instead of being only random reward containers, some chests can become part of the survival experience through protection, special loot rules, and quality-based rewards.
-
-### Eroded loot
-
-Some naturally generated containers may receive special Eroded loot depending on configuration and world rules.
-
-These chests can contain:
-
-- useful survival items,
-- tools,
-- armor,
-- rare materials,
-- special modded items,
-- items with quality tiers.
-
-### Protected containers
-
-Some containers may be temporarily protected or locked by the loot system.
-
-This helps prevent simple “break and steal” behavior and encourages players to interact with the chest properly.
-
-Depending on the system state, protection may be removed after the chest is searched.
-
-### Quality-based rewards
-
-Looted equipment may interact with the **Crafting & Quality** system.
-
-Items can appear with quality tiers such as:
-
-- **Poor**
-- **Standard**
-- **Excellent**
-
-Quality can affect how valuable, reliable, or desirable an item is.
-
-> [!TIP]
-> Exploration can reward you with equipment that would be difficult to craft early in the game.
-
----
-
-## Death & Soul Recovery
-
-Death in **Eroded World** is punishing, but not unfair.
-
-The death system is designed to preserve the player's items while still making recovery dangerous and meaningful.
-
-### Death Ender Chest
-
-When a player dies, their inventory can be stored in a special **Death Ender Chest** at or near the death location.
-
-This gives the player a chance to recover their items, but reaching the chest may still be dangerous.
-
-### Protection
-
-The death chest can be protected for a limited time.
-
-This prevents other players from immediately taking the dead player's items and gives the owner a fair recovery window.
-
-### Death Compass
-
-After death, the player can receive or use a special compass that helps locate their death position.
-
-The compass is designed to guide the player back toward their remains, making recovery possible even after a dangerous expedition.
-
-### Recovery pressure
-
-Death still has consequences.
-
-After respawning, the player may be weakened or low on energy. Running straight back into danger without preparation can easily lead to another death.
-
-> [!WARNING]
-> Recovering your items is part of the challenge. Prepare before returning to your death location.
-
----
-
-## Crafting, Quality & Progression
-
-Crafting in **Eroded World** is connected to player progression.
-
-The mod can track crafting-related experience and use quality tiers to make crafted or looted equipment feel less predictable and more meaningful.
-
-### Quality tiers
-
-Items may receive quality levels such as:
-
-- **Poor**
-- **Standard**
-- **Excellent**
-
-Quality can be used to represent how well an item was crafted, found, repaired, or preserved.
-
-### Skill progression
-
-Certain actions can contribute to progression systems such as crafting growth or skill-like experience.
-
-This encourages players to improve over time instead of instantly mastering every survival system.
-
-> [!TIP]
-> A better-quality item can be the difference between surviving one more cave trip or losing everything underground.
-
----
-
-## Special Items & Blocks
-
-Eroded World includes custom items and blocks that support the main survival systems.
-
-Examples include:
-
-- **Energy Drink**  
-  Emergency energy recovery item.
-
-- **Adrenaline Shot**  
-  Temporary survival boost used in critical situations.
-
-- **Death Compass**  
-  Helps players return to their death location.
-
-- **Death Ender Chest**  
-  Stores player items after death.
-
-- **Eroded Lamp**  
-  Special light-related survival block.
-
-- **Eroded Block**  
-  Custom block used by the mod or modpack systems.
-
-These items are not only collectibles. They are connected to the survival loop and should be treated as important tools.
-
----
-
-## Related Wiki Pages
-
-- [Energy](Energy)
-- [Darkness](Darkness)
-- [Mining & Collapse](Mining-&-Collapse)
-- [Territory System](Territory-System)
-- [Loot System](Loot-System)
-- [Death System](Death-System)
-- [Crafting & Quality](Crafting-&-Quality)
-- [Special Items & Blocks](Special-Items-&-Blocks)
-- [Config Guide](Config-Guide)
-- [Commands](Commands)
-
----
-
-<p align="center">
-  <em>"The world is not your enemy, but it is no longer your friend."</em>
-</p>
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Energy &amp; Stamina</h1><p>Energy is the main physical resource that limits how much demanding activity a player can perform.</p><p>It affects movement, combat actions, mining, crafting and recovery. The system is server-authoritative: the client displays synchronized information, but the server decides Energy consumption, recovery and restrictions.</p><hr><h2>What consumes Energy</h2><p>Depending on configuration and enabled systems, Energy can be consumed by:</p><ul><li><p>sprinting,</p></li><li><p>dodging,</p></li><li><p>mining,</p></li><li><p>crafting,</p></li><li><p>anvil and smithing actions,</p></li><li><p>other Energy-integrated survival actions.</p></li></ul><p>Different actions use Energy in different ways.</p><p>For example, sprinting drains Energy continuously, dodging has a fixed cost, while mining accumulates work and consumes Energy according to the type of block and tool being used.</p><hr><h2>Energy states</h2><p>With the default configuration, the maximum Energy is:</p><pre><code class="language-text">100
+</code></pre><p>The current Energy percentage determines the player's state:</p>
+State | Default range | Meaning
+-- | -- | --
+Normal | 51–100% | Normal performance.
+Tired | 21–50% | Warning state. Mining speed is reduced.
+Exhausted | 1–20% | Critical Energy level. Mining becomes very slow and demanding actions become difficult to maintain.
+Empty | 0% | The player enters Energy Collapse.
+
+<p>The default configuration allows mining at zero Energy:</p><pre><code class="language-json">"allowMiningAtZero": true
+</code></pre><p>This means reaching zero Energy does not permanently prevent the player from breaking blocks.</p><p>However, mining remains extremely slow and reaching zero also triggers Energy Collapse.</p><p>Passive Energy regeneration is normally paused while the player is actively mining. This prevents slow mining from regenerating more Energy than the mining itself consumes.</p><hr><h2>Energy Collapse</h2><p>When Energy reaches exactly <code inline="">0</code>, the player enters a temporary Energy Collapse.</p><p>Default collapse duration:</p><pre><code class="language-text">5 seconds
+</code></pre><p>During the collapse:</p><ul><li><p>sprinting is forcibly stopped,</p></li><li><p>movement speed is reduced,</p></li><li><p>Energy remains at zero,</p></li><li><p>normal passive recovery does not occur until the collapse ends.</p></li></ul><p>Default movement multiplier:</p><pre><code class="language-text">50%
+</code></pre><p>After the collapse expires, the player automatically recovers to:</p><pre><code class="language-text">1 Energy
+</code></pre><p>and normal Energy regeneration can continue.</p><p>Energy Collapse is separate from the cave-collapse system.</p><hr><h2>Sprinting</h2><p>Sprinting consumes Energy continuously.</p><p>With the default combat configuration:</p><pre><code class="language-text">1 Energy every 10 ticks
+</code></pre><p>The player must normally have at least:</p><pre><code class="language-text">2 Energy
+</code></pre><p>to continue sprinting.</p><p>When Energy becomes too low, sprinting is stopped.</p><p>Sprint settings are configured in <code inline="">combat.json</code>.</p><p>See [[Combat &amp; Movement Config]].</p><hr><h2>Dodging</h2><p>Dodging also consumes Energy.</p><p>Default dodge cost:</p><pre><code class="language-text">15 Energy
+</code></pre><p>If the player cannot afford the Energy cost, the dodge does not occur.</p><p>Dodge cost, cooldown and movement distance are configured separately in <code inline="">combat.json</code>.</p><hr><h2>Recovery</h2><p>Energy can recover in several ways.</p><h3>Passive regeneration</h3><p>Passive regeneration is enabled by default.</p><p>Default regeneration:</p><pre><code class="language-text">+1 Energy every 15 seconds
+</code></pre><p>Passive regeneration continues until maximum Energy is reached.</p><p>Active mining can pause the passive regeneration timer.</p><h3>Sleep</h3><p>Sleeping restores Energy completely by default.</p><pre><code class="language-json">"sleepRestoresFull": true
+</code></pre><h3>Food</h3><p>Eating food can restore additional Energy.</p><p>Food is evaluated by category, including:</p><ul><li><p>fruit,</p></li><li><p>vegetables,</p></li><li><p>grain,</p></li><li><p>meat,</p></li><li><p>fish,</p></li><li><p>meals,</p></li><li><p>special foods.</p></li></ul><p>Raw, cooked and processed foods can use different multipliers.</p><p>Dangerous or poisonous food can instead reduce Energy and cause negative effects.</p><p>The exact values can be changed in <code inline="">energy.json</code>.</p><hr><h2>Energy Drink</h2><p>The <strong>Energy Drink</strong> is a special recovery item.</p><pre><code class="language-text">eroded:energy_drink
+</code></pre><p>When consumed, it restores Energy directly to:</p><pre><code class="language-text">100%
+</code></pre><p>The Energy Drink cannot be consumed while Energy is already full.</p><p>It is intended as a powerful emergency recovery item.</p><hr><h2>Energy Stabilizer</h2><p>The <strong>Energy Stabilizer</strong> uses the internal item ID:</p><pre><code class="language-text">eroded:adrenaline_shot
+</code></pre><p>When consumed, it temporarily prevents Energy consumption.</p><p>Default immunity duration:</p><pre><code class="language-text">120 seconds
+</code></pre><p>During this immunity window, Energy-consuming actions normally do not reduce the player's Energy.</p><p>The Stabilizer does not permanently disable the Energy system and does not replace normal recovery.</p><p>It is designed as an emergency survival item.</p><hr><h2>HUD</h2><p>The Energy HUD displays the player's synchronized Energy status.</p><p>By default, the HUD is hidden while Energy is completely full and appears when Energy starts decreasing.</p><p>The HUD also changes its visual state as Energy falls.</p><p>Default HUD thresholds include:</p><pre><code class="language-text">Green:  51%+
+Yellow: 35%+
+Orange: 25%+
+Blink:  below 20%
+</code></pre><p>The HUD position can be changed with:</p><pre><code class="language-text">/eroded icon &lt;position&gt;
+</code></pre><p>Available positions:</p><pre><code class="language-text">left_down
+right_down
+center_down
+left_up
+right_up
+center_up
+</code></pre><p>Changing the HUD position briefly displays the Energy indicator so the new position can be previewed.</p><hr><h2>Configuration</h2><p>Most Energy behavior is configured in:</p><pre><code class="language-text">config/ErodedWorld/energy.json
+</code></pre><p>Movement-related Energy settings such as sprinting and dodging are configured in:</p><pre><code class="language-text">config/ErodedWorld/combat.json
+</code></pre><p>For a complete list of Energy configuration options, see:</p><p>[[Energy &amp; Stamina Config]]</p><p>For sprint and dodge configuration, see:</p><p>[[Combat &amp; Movement Config]]</p></body></html><!--EndFragment-->
+</body>
+</html>
