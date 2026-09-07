@@ -1,40 +1,705 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Energy &amp; Stamina</h1><p>Energy is the main physical resource that limits how much demanding activity a player can perform.</p><p>It affects movement, combat actions, mining, crafting and recovery. The system is server-authoritative: the client displays synchronized information, but the server decides Energy consumption, recovery and restrictions.</p><hr><h2>What consumes Energy</h2><p>Depending on configuration and enabled systems, Energy can be consumed by:</p><ul><li><p>sprinting,</p></li><li><p>dodging,</p></li><li><p>mining,</p></li><li><p>crafting,</p></li><li><p>anvil and smithing actions,</p></li><li><p>other Energy-integrated survival actions.</p></li></ul><p>Different actions use Energy in different ways.</p><p>For example, sprinting drains Energy continuously, dodging has a fixed cost, while mining accumulates work and consumes Energy according to the type of block and tool being used.</p><hr><h2>Energy states</h2><p>With the default configuration, the maximum Energy is:</p><pre><code class="language-text">100
-</code></pre><p>The current Energy percentage determines the player's state:</p>
-State | Default range | Meaning
--- | -- | --
-Normal | 51–100% | Normal performance.
-Tired | 21–50% | Warning state. Mining speed is reduced.
-Exhausted | 1–20% | Critical Energy level. Mining becomes very slow and demanding actions become difficult to maintain.
-Empty | 0% | The player enters Energy Collapse.
+# Core Systems
 
-<p>The default configuration allows mining at zero Energy:</p><pre><code class="language-json">"allowMiningAtZero": true
-</code></pre><p>This means reaching zero Energy does not permanently prevent the player from breaking blocks.</p><p>However, mining remains extremely slow and reaching zero also triggers Energy Collapse.</p><p>Passive Energy regeneration is normally paused while the player is actively mining. This prevents slow mining from regenerating more Energy than the mining itself consumes.</p><hr><h2>Energy Collapse</h2><p>When Energy reaches exactly <code inline="">0</code>, the player enters a temporary Energy Collapse.</p><p>Default collapse duration:</p><pre><code class="language-text">5 seconds
-</code></pre><p>During the collapse:</p><ul><li><p>sprinting is forcibly stopped,</p></li><li><p>movement speed is reduced,</p></li><li><p>Energy remains at zero,</p></li><li><p>normal passive recovery does not occur until the collapse ends.</p></li></ul><p>Default movement multiplier:</p><pre><code class="language-text">50%
-</code></pre><p>After the collapse expires, the player automatically recovers to:</p><pre><code class="language-text">1 Energy
-</code></pre><p>and normal Energy regeneration can continue.</p><p>Energy Collapse is separate from the cave-collapse system.</p><hr><h2>Sprinting</h2><p>Sprinting consumes Energy continuously.</p><p>With the default combat configuration:</p><pre><code class="language-text">1 Energy every 10 ticks
-</code></pre><p>The player must normally have at least:</p><pre><code class="language-text">2 Energy
-</code></pre><p>to continue sprinting.</p><p>When Energy becomes too low, sprinting is stopped.</p><p>Sprint settings are configured in <code inline="">combat.json</code>.</p><p>See [[Combat &amp; Movement Config]].</p><hr><h2>Dodging</h2><p>Dodging also consumes Energy.</p><p>Default dodge cost:</p><pre><code class="language-text">15 Energy
-</code></pre><p>If the player cannot afford the Energy cost, the dodge does not occur.</p><p>Dodge cost, cooldown and movement distance are configured separately in <code inline="">combat.json</code>.</p><hr><h2>Recovery</h2><p>Energy can recover in several ways.</p><h3>Passive regeneration</h3><p>Passive regeneration is enabled by default.</p><p>Default regeneration:</p><pre><code class="language-text">+1 Energy every 15 seconds
-</code></pre><p>Passive regeneration continues until maximum Energy is reached.</p><p>Active mining can pause the passive regeneration timer.</p><h3>Sleep</h3><p>Sleeping restores Energy completely by default.</p><pre><code class="language-json">"sleepRestoresFull": true
-</code></pre><h3>Food</h3><p>Eating food can restore additional Energy.</p><p>Food is evaluated by category, including:</p><ul><li><p>fruit,</p></li><li><p>vegetables,</p></li><li><p>grain,</p></li><li><p>meat,</p></li><li><p>fish,</p></li><li><p>meals,</p></li><li><p>special foods.</p></li></ul><p>Raw, cooked and processed foods can use different multipliers.</p><p>Dangerous or poisonous food can instead reduce Energy and cause negative effects.</p><p>The exact values can be changed in <code inline="">energy.json</code>.</p><hr><h2>Energy Drink</h2><p>The <strong>Energy Drink</strong> is a special recovery item.</p><pre><code class="language-text">eroded:energy_drink
-</code></pre><p>When consumed, it restores Energy directly to:</p><pre><code class="language-text">100%
-</code></pre><p>The Energy Drink cannot be consumed while Energy is already full.</p><p>It is intended as a powerful emergency recovery item.</p><hr><h2>Energy Stabilizer</h2><p>The <strong>Energy Stabilizer</strong> uses the internal item ID:</p><pre><code class="language-text">eroded:adrenaline_shot
-</code></pre><p>When consumed, it temporarily prevents Energy consumption.</p><p>Default immunity duration:</p><pre><code class="language-text">120 seconds
-</code></pre><p>During this immunity window, Energy-consuming actions normally do not reduce the player's Energy.</p><p>The Stabilizer does not permanently disable the Energy system and does not replace normal recovery.</p><p>It is designed as an emergency survival item.</p><hr><h2>HUD</h2><p>The Energy HUD displays the player's synchronized Energy status.</p><p>By default, the HUD is hidden while Energy is completely full and appears when Energy starts decreasing.</p><p>The HUD also changes its visual state as Energy falls.</p><p>Default HUD thresholds include:</p><pre><code class="language-text">Green:  51%+
-Yellow: 35%+
-Orange: 25%+
-Blink:  below 20%
-</code></pre><p>The HUD position can be changed with:</p><pre><code class="language-text">/eroded icon &lt;position&gt;
-</code></pre><p>Available positions:</p><pre><code class="language-text">left_down
-right_down
-center_down
-left_up
-right_up
-center_up
-</code></pre><p>Changing the HUD position briefly displays the Energy indicator so the new position can be previewed.</p><hr><h2>Configuration</h2><p>Most Energy behavior is configured in:</p><pre><code class="language-text">config/ErodedWorld/energy.json
-</code></pre><p>Movement-related Energy settings such as sprinting and dodging are configured in:</p><pre><code class="language-text">config/ErodedWorld/combat.json
-</code></pre><p>For a complete list of Energy configuration options, see:</p><p>[[Energy &amp; Stamina Config]]</p><p>For sprint and dodge configuration, see:</p><p>[[Combat &amp; Movement Config]]</p></body></html><!--EndFragment-->
-</body>
-</html>
+**Eroded World** is built around several interconnected survival systems.
+
+Player actions affect both the character and the surrounding world. Energy limits physical activity, mining changes local territory, darkness makes light important, crafting develops over time, and death creates a recovery challenge instead of simply dropping everything on the ground.
+
+This page provides a high-level overview of the main gameplay systems.
+
+For exact values and configuration options, use the linked Wiki pages.
+
+---
+
+## Energy & Stamina
+
+Energy is the player's main physical resource.
+
+It is controlled by the server and synchronized to the client HUD.
+
+Energy is used by systems such as:
+
+- sprinting
+- dodging
+- mining
+- crafting
+- anvil and smithing work
+
+Low Energy also reduces mining speed.
+
+### Default Energy states
+
+| Energy | State |
+|---|---|
+| 51–100% | Normal |
+| 21–50% | Tired |
+| 1–20% | Exhausted |
+| 0% | Empty / Energy Collapse |
+
+At zero Energy, the player enters a temporary **Energy Collapse**.
+
+During the default collapse:
+
+- sprinting is stopped
+- movement speed is reduced
+- normal recovery is temporarily interrupted
+
+Mining can still continue at zero Energy by default, but only at the configured critical mining speed.
+
+Energy can recover through:
+
+- passive regeneration
+- sleeping
+- food
+- Energy Drink
+- other configured recovery mechanics
+
+The **Energy Stabilizer** temporarily prevents normal Energy consumption.
+
+See:
+
+[[Energy & Stamina]]
+
+[[Energy & Stamina Config]]
+
+---
+
+## Mining Energy
+
+Mining uses a deterministic work-based Energy system.
+
+Blocks are divided into two broad profiles:
+
+- **Hard Blocks**
+- **Soft Blocks**
+
+Energy consumption depends on:
+
+- block type
+- tool suitability
+- tool mining speed
+
+Using the wrong tool on hard blocks can be dramatically more expensive than using the correct tool.
+
+This means Energy management is not only about how much you mine, but also **how efficiently you mine**.
+
+See:
+
+[[Energy & Stamina]]
+
+---
+
+## Darkness & Atmosphere
+
+Darkness is a real gameplay mechanic in Eroded World.
+
+Poorly lit environments can produce:
+
+- strong visual darkness
+- heartbeat feedback
+- atmospheric pressure
+- more dangerous hostile behavior
+
+Light is therefore part of the player's survival equipment rather than only decoration.
+
+Useful light sources include:
+
+- Torches
+- Lanterns
+- Eroded Torch
+- Warding Lamp
+
+### Eroded Torch
+
+The **Eroded Torch** can function as:
+
+- a held rechargeable dynamic light
+- a normal placed torch
+
+Its portable-light charge can recover automatically when the torch is not being actively drained.
+
+### Warding Lamp
+
+The **Warding Lamp** has several emergency functions.
+
+While held, it can provide:
+
+- dynamic underground light
+- protection against hostile targeting under supported conditions
+- suppression of nearby Light Eater behavior
+- protection from Cave Collapse
+
+When placed, the Warding Lamp instead releases a one-use defensive blast and destroys itself.
+
+See:
+
+[[Darkness & Atmosphere]]
+
+[[Darkness & Atmosphere Config]]
+
+[[Special Items & Blocks]]
+
+---
+
+## Light Eaters
+
+At dangerous Territory conditions, mutated hostile mobs can gain **Light Eater** behavior.
+
+These mobs search for nearby supported light sources and attempt to destroy or extinguish them.
+
+This makes light management increasingly difficult in heavily damaged territory.
+
+A held Warding Lamp can suppress nearby Light Eater actions.
+
+See:
+
+[[Darkness & Atmosphere]]
+
+---
+
+## Environmental Territory
+
+The world remembers player activity through **Environmental Territory Cells**.
+
+Each cell covers:
+
+```text
+3 × 3 chunks
+```
+
+or:
+
+```text
+48 × 48 blocks
+```
+
+A Territory Cell tracks values such as:
+
+- mining
+- pollution
+- forestation
+- `miningScore`
+- recent mining activity
+- Cave Collapse history
+
+These values influence long-term environmental danger.
+
+---
+
+## Territory Threat
+
+Environmental Territory uses a normalized Threat value:
+
+```text
+0.0 – 1.0
+```
+
+Threat is influenced primarily by:
+
+- mining pressure
+- pollution
+- forestation
+- accumulated mining pressure from `miningScore`
+
+Forestation reduces Threat.
+
+High Threat can influence:
+
+- Eroded mob spawning
+- mob mutation and strength
+- ecosystem degradation
+- Light Eater danger
+- overall local survival pressure
+
+Low-Threat areas can recover over time when player disturbance stops.
+
+See:
+
+[[Territory System]]
+
+[[Territory & Ecosystem Config]]
+
+---
+
+## Ecosystem Degradation & Recovery
+
+Heavily damaged Territory can visibly deteriorate.
+
+Possible effects include:
+
+- Grass Block becoming Dirt
+- Dirt becoming Coarse Dirt
+- Coarse Dirt becoming Podzol
+- Moss becoming Dirt
+- vegetation destruction
+- leaf degradation
+
+When Threat becomes low enough and recent mining activity has stopped, the ecosystem can begin recovering.
+
+Recovery can:
+
+- reduce mining pressure
+- reduce pollution
+- increase forestation
+- regrow grass
+
+Environmental Territory is therefore not permanently hostile by default, although some accumulated values behave differently from normal decaying pressure.
+
+---
+
+## Mining Score
+
+Every successfully player-broken block increases the Territory Cell's:
+
+```text
+miningScore
+```
+
+Some mined block types also add additional mining pressure.
+
+`miningScore` is important because it is used by systems such as:
+
+- Cave Collapse progression
+- Eroded mob progression
+- Territory danger calculations
+
+Unlike the normal mining counter, `miningScore` does not gradually decay by itself.
+
+However, old inactive Territory Cells can eventually be removed by Territory State Pruning when that system is enabled.
+
+See:
+
+[[Territory System]]
+
+---
+
+## Cave Collapse
+
+Deep mining becomes increasingly dangerous as `miningScore` rises.
+
+With the default configuration, Cave Collapse checks can begin after:
+
+```text
+250 miningScore
+```
+
+when mining at:
+
+```text
+Y 50 or below
+```
+
+Collapse probability is determined by dedicated `miningScore` tiers.
+
+Cave Collapse does **not** directly use the resolved Territory Threat value as its collapse probability.
+
+### Protection
+
+Collapses can be prevented by:
+
+- correctly placed overhead stabilizer blocks
+- a held Warding Lamp
+
+Logs are stabilizers by default.
+
+A valid support must be positioned overhead rather than simply placed somewhere nearby.
+
+### Collapse direction
+
+When mining normally through a tunnel, the collapse is generally generated behind the player.
+
+When digging steeply downward, it can instead form above the player.
+
+Successful collapses can also spawn hostile Eroded encounters.
+
+See:
+
+[[Mining & Collapse]]
+
+---
+
+## Eroded Mobs
+
+Environmental damage affects hostile encounters.
+
+Eroded World can create mutated or special hostile mobs whose danger scales with the surrounding Territory state.
+
+Current progression includes titles such as:
+
+- **Forsaken**
+- **Eroded**
+- **Apocalypse**
+
+Higher Territory danger can influence:
+
+- spawn probability
+- mob statistics
+- mutation behavior
+- Light Eater behavior
+
+Eroded World also contains special hostile entities with custom behavior.
+
+---
+
+## Player Territory Claims
+
+Player Territory Claims are separate from Environmental Territory.
+
+They protect player-built areas using:
+
+- **Territory Anchor**
+- **Territory Module**
+
+Placing an Anchor alone does not immediately create full protection.
+
+The player must insert a Territory Module and wait for the claim to stabilize.
+
+Default values include:
+
+```text
+Claim radius: 10 blocks
+Protected area: 21 × 21 blocks
+Activation time: 60 seconds
+Maximum claims per player: 4
+```
+
+### Trusted Players
+
+Claim owners can add trusted players and configure individual permissions.
+
+Current permission categories include:
+
+- BUILD
+- BREAK
+- CONTAINERS
+- REDSTONE
+- FIRE
+- ENTITIES
+
+Permissions can be managed for:
+
+- the current Anchor
+- all connected Anchors belonging to the same owner
+
+Multiple adjacent Anchors can therefore form one larger managed territory.
+
+See:
+
+[[Territory System]]
+
+[[Special Items & Blocks]]
+
+---
+
+## Spawn Protection
+
+Eroded World also provides its own Spawn Protection system.
+
+This is separate from:
+
+- Environmental Territory
+- Player Territory Claims
+- Respawn Protection
+
+Spawn Protection can protect the world's shared spawn area against:
+
+- block breaking
+- block placement
+- explosions
+- fluids
+- pistons
+- hostile mob activity
+- several other griefing or automation actions
+
+Creative and OP bypasses are configurable separately.
+
+See:
+
+[[Territory System]]
+
+[[Territory & Ecosystem Config]]
+
+---
+
+## Crafting & CG Progression
+
+Crafting in Eroded World is connected to player progression.
+
+The mod tracks two main Crafting Growth values:
+
+- **Woodworking CG**
+- **Smelting CG**
+
+These improve gradually through supported crafting activity.
+
+CG influences the quality of crafted equipment.
+
+Crafting can also consume Energy depending on the recipe and resulting item.
+
+See:
+
+[[Crafting & Quality]]
+
+[[Crafting & Quality Config]]
+
+---
+
+## Item Quality
+
+Supported crafted equipment can receive one of three Quality levels:
+
+- **Poor**
+- **Standard**
+- **Excellent**
+
+Quality is determined mainly by:
+
+- player CG
+- input-item quality
+
+Current Energy does **not** directly determine the resulting Quality.
+
+### Quality effects
+
+Quality currently affects item durability.
+
+Default durability behavior:
+
+| Quality | Durability |
+|---|---:|
+| Poor | 65% |
+| Standard | 100% |
+| Excellent | 140% |
+
+Quality does not automatically change weapon attack damage.
+
+### Repairs
+
+Repairing equipment through an anvil can degrade Quality.
+
+The progression is:
+
+```text
+Excellent → Standard → Poor
+```
+
+Poor-quality equipment cannot be repaired normally through the Eroded anvil system.
+
+This makes high-quality gear valuable, but not permanent.
+
+See:
+
+[[Crafting & Quality]]
+
+---
+
+## Special Crafting Requirements
+
+Selected advanced Eroded World recipes require:
+
+```text
+Vanilla XP Level 10
+```
+
+Current examples include:
+
+- Energy Drink
+- Energy Stabilizer
+- Warding Lamp
+
+The XP level is checked but not consumed.
+
+Recipes unlock through the Minecraft recipe book when the player obtains one of the required ingredients.
+
+---
+
+## Eroded Loot
+
+Eroded World can add extra loot to eligible naturally generated chests and barrels.
+
+The system is separate from vanilla loot tables.
+
+A normal eligible world container receives an Eroded Loot roll on its first opening.
+
+Player-placed containers are excluded from random Eroded loot generation.
+
+### Per-player generation
+
+Once a container becomes an Eroded-generated container, each player can trigger its Eroded loot generation once.
+
+The container inventory itself remains shared.
+
+Admin-created Eroded Loot Chests can also use the same per-player generation system.
+
+### Loot Quality
+
+The current loot generator does **not** generate a random mix of Poor, Standard and Excellent equipment.
+
+In the current build, supported damageable non-block loot items receive:
+
+```text
+Poor
+```
+
+Quality from the Eroded loot generator.
+
+The `quality` field present in `loot.json` is currently not used by the generator.
+
+See:
+
+[[Loot System Config]]
+
+---
+
+## Death & Soul Recovery
+
+Death creates a recovery objective instead of simply leaving normal item drops.
+
+When the Death system successfully captures the player's inventory:
+
+- a **Death Chest** is created near the death location
+- the inventory is stored in protected persistent storage
+- a hologram marks the remains
+- the player receives a **Return Compass**
+
+The Death Chest is protected for a limited recovery period.
+
+Its data is designed to survive server restarts.
+
+See:
+
+[[Death System]]
+
+[[Death & Soul Recovery Config]]
+
+---
+
+## Return Compass
+
+The **Return Compass** points toward the player's active Death Chest.
+
+Normal use can display death information such as:
+
+- coordinates
+- remaining recovery time
+
+The compass also has two additional emergency functions.
+
+### Darkness Break
+
+Sneak + Use activates **Darkness Break**.
+
+This temporarily reduces the visual Darkness effect.
+
+### Emergency weapon
+
+While the required death memory is active, the Return Compass can also damage:
+
+- hostile mobs
+- players
+
+The feature is configurable in `death.json`.
+
+See:
+
+[[Death System]]
+
+[[Special Items & Blocks]]
+
+---
+
+## Respawn Protection
+
+After death, Eroded World can grant temporary **Respawn Protection**.
+
+Default duration:
+
+```text
+600 ticks = 30 seconds
+```
+
+The protection helps prevent immediate repeated deaths after respawning.
+
+It can end early under configured conditions, including offensive player actions.
+
+Respawn Protection is separate from global Spawn Protection.
+
+See:
+
+[[Death System]]
+
+---
+
+## Special Items & Blocks
+
+Current Eroded World content includes:
+
+| Item / Block | Main role |
+|---|---|
+| **Energy Drink** | Fully restores Energy |
+| **Energy Stabilizer** | Temporarily prevents Energy consumption |
+| **Warding Lamp** | Portable protection, darkness utility and emergency defense |
+| **Eroded Torch** | Rechargeable portable and placeable light |
+| **Territory Anchor** | Center of a Player Territory Claim |
+| **Territory Module** | Activates and manages Territory Claims |
+| **Return Compass** | Tracks active death remains and provides emergency abilities |
+| **Death Chest** | Stores protected death inventory |
+| **Eroded Block** | Decorative block and special crafting component |
+
+See:
+
+[[Special Items & Blocks]]
+
+---
+
+## Configuration
+
+Eroded World uses its own native JSON configuration system.
+
+Main config files:
+
+```text
+config/ErodedWorld/energy.json
+config/ErodedWorld/crafting.json
+config/ErodedWorld/darkness.json
+config/ErodedWorld/territory.json
+config/ErodedWorld/death.json
+config/ErodedWorld/combat.json
+config/ErodedWorld/loot.json
+```
+
+Configuration supports:
+
+- strict JSON validation
+- semantic value validation
+- transactional `/eroded reload`
+- `.last-good` recovery snapshots
+- invalid-config backups
+- automatic additive migration of new settings
+
+Cloth Config API / AutoConfig is not used by the current configuration system.
+
+See:
+
+[[Configuration Guide]]
+
+---
+
+## Related Wiki Pages
+
+- [[Getting Started]]
+- [[Energy & Stamina]]
+- [[Mining & Collapse]]
+- [[Darkness & Atmosphere]]
+- [[Territory System]]
+- [[Crafting & Quality]]
+- [[Loot System Config]]
+- [[Death System]]
+- [[Special Items & Blocks]]
+- [[Commands]]
+- [[Configuration Guide]]
+
+---
+
+<p align="center">
+  <em>"The world is not your enemy, but it is no longer your friend."</em>
+</p>
