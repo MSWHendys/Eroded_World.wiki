@@ -29,8 +29,6 @@ Current maintained branches include:
 - Minecraft 26.1 – 26.1.2
 - Minecraft 26.2
 
-> [!NOTE]
-> A Minecraft 26.3 branch also exists, but it should be listed here as fully supported only after that build is confirmed for release.
 
 General requirements:
 
