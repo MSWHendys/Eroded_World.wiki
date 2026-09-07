@@ -1,118 +1,27 @@
-# energy.json
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>energy.json</h1><p>Configuration file:</p><pre><code class="language-text">config/ErodedWorld/energy.json
+</code></pre><p>This file controls the main Energy system, mining Energy consumption, Energy-based mining speed, regeneration, food recovery, Energy Collapse, warnings and the Energy HUD.</p><blockquote><p>[!NOTE]<br>Sprinting and dodging use Energy as well, but their individual costs are configured in <code inline="">combat.json</code>.</p><p>See [[Combat &amp; Movement Config]].</p></blockquote><hr><h1>Server Settings</h1><h2>Global Energy settings</h2>
+Setting | Default | Meaning
+-- | -- | --
+server.enabled | true | Master switch for the server-side Energy system.
+server.fatigueWhenExhausted | true | Enables the legacy Mining Fatigue fallback when exhausted if Energy-based mining speed scaling is disabled.
 
-File:
-
-```text
-config/ErodedWorld/energy.json
-```
-
----
-
-## Server: global
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `server.enabled` | `true` | Enables or disables the server-side Energy system. |
-| `server.fatigueWhenExhausted` | `true` | Applies fatigue effects when the player becomes exhausted. |
-
----
-
-## Server: core
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `server.core.maxEnergy` | `100` | Maximum amount of energy a player can have. |
-| `server.core.energyPerSegment` | `1` | Amount of energy represented by one HUD segment or internal display unit. |
-| `server.core.blockWorkAtZero` | `true` | Blocks selected work-related actions when the player reaches zero energy. |
-| `server.core.miningCost` | `0.001` | Energy cost applied while mining. |
-
----
-
-## Server: energy thresholds
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `server.thresholds.emptyPercent` | `1.0` | Energy percentage at or below which the player is considered empty. |
-| `server.thresholds.exhaustedPercent` | `25.0` | Energy percentage at or below which the player is considered exhausted. |
-| `server.thresholds.tiredPercent` | `51.0` | Energy percentage at or below which the player is considered tired. |
-
----
-
-## Server: HUD thresholds
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `server.hudThresholds.greenFromPercent` | `51.0` | Energy percentage from which the HUD uses the green state. |
-| `server.hudThresholds.yellowFromPercent` | `35.0` | Energy percentage from which the HUD uses the yellow state. |
-| `server.hudThresholds.orangeFromPercent` | `25.0` | Energy percentage from which the HUD uses the orange state. |
-| `server.hudThresholds.blinkBelowPercent` | `20.0` | Energy percentage below which the HUD starts blinking. |
-
----
-
-## Server: regeneration and sleep
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `server.regen.passiveRegenEnabled` | `true` | Enables passive energy regeneration. |
-| `server.regen.regenIntervalSeconds` | `15` | Interval in seconds between passive energy regeneration ticks. |
-| `server.sleep.sleepRestoresFull` | `true` | Restores energy to full when the player sleeps. |
-
----
-
-## Server: food energy
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `server.food.fruitBase` | `2` | Base energy value for fruit-type foods. |
-| `server.food.vegetableBase` | `2` | Base energy value for vegetable-type foods. |
-| `server.food.grainBase` | `3` | Base energy value for grain-type foods. |
-| `server.food.meatBase` | `4` | Base energy value for meat-type foods. |
-| `server.food.fishBase` | `3` | Base energy value for fish-type foods. |
-| `server.food.mealBase` | `6` | Base energy value for complete meal-type foods. |
-| `server.food.rawMultiplier` | `0.6` | Energy multiplier applied to raw food. |
-| `server.food.cookedMultiplier` | `1.2` | Energy multiplier applied to cooked food. |
-| `server.food.processedMultiplier` | `1.5` | Energy multiplier applied to processed food. |
-| `server.food.specialMultiplier` | `2.0` | Energy multiplier applied to special food. |
-| `server.food.dangerousEnergyPenalty` | `4` | Energy penalty applied to dangerous or harmful food. |
-
----
-
-## Server: adrenaline shot
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `server.adrenalineShot.immunitySeconds` | `120` | Duration of adrenaline shot immunity in seconds. |
-
----
-
-## Server: collapse and warnings
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `server.collapse.collapseDelayMs` | `5000` | Delay in milliseconds before collapse behavior is triggered after energy depletion. |
-| `server.warnings.warningsEnabled` | `true` | Enables energy warning messages. |
-| `server.warnings.warningCooldownMs` | `1500` | Cooldown in milliseconds between energy warning messages. |
-
----
-
-## Client: HUD
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `client.hud.energyHudEnabled` | `true` | Enables or disables the Energy HUD. |
-| `client.hud.showHudWhenFull` | `false` | Shows the Energy HUD even when energy is full. |
-| `client.hud.numberEnergyFlashes` | `10` | Number of visual flashes used for energy warning feedback. |
-| `client.hud.hudPosition` | `LEFT_DOWN` | Position of the Energy HUD on the screen. |
-| `client.hud.hudMargin` | `6` | Margin between the Energy HUD and the screen edge. |
-| `client.hud.posIconHUD_Y` | `15` | Vertical offset of the HUD icon. |
-| `client.hud.posTextHUD_Y` | `40` | Vertical offset of the HUD text. |
-| `client.hud.warningMessageTime` | `60` | Duration of energy warning messages in ticks. 20 ticks = 1 second. |
-
----
-> [!NOTE]
-> Server settings control real gameplay behavior such as energy limits, regeneration, fatigue, mining cost, and food recovery.  
-> Client HUD settings only affect how energy is displayed on the player's screen.
-
----
-> [!TIP]
-> If energy feels too punishing, increase food recovery values, lower `core.miningCost`, or reduce the duration of exhaustion-related penalties.
+<p>This intentionally makes more serious Energy states remain visible longer.</p><h3>Legacy warning duration</h3><pre><code class="language-text">client.hud.warningMessageTime = 60
+</code></pre><p>is retained for other non-state HUD messages.</p><p>The Tired, Exhausted and Empty warnings use their dedicated millisecond values instead.</p><hr><h1>Recommended tuning</h1><h2>Make mining less demanding</h2><p>Increase:</p><pre><code class="language-text">hardBlocks.blocksPerEnergy
+softBlocks.blocksPerEnergy
+</code></pre><p>For example:</p><pre><code class="language-json">"hardBlocks": {
+  "blocksPerEnergy": 6
+}
+</code></pre><p>means more hard blocks can be mined before one Energy is consumed.</p><hr><h2>Make wrong tools less punishing</h2><p>Decrease:</p><pre><code class="language-text">hardBlocks.wrongToolMultiplier
+softBlocks.wrongToolMultiplier
+</code></pre><hr><h2>Make low Energy less restrictive</h2><p>Increase:</p><pre><code class="language-text">reducedSpeedPercent
+criticalSpeedPercent
+</code></pre><p>Example:</p><pre><code class="language-json">"reducedSpeedPercent": 70,
+"criticalSpeedPercent": 25
+</code></pre><hr><h2>Allow faster recovery</h2><p>Decrease:</p><pre><code class="language-text">regenIntervalSeconds
+</code></pre><p>or increase:</p><pre><code class="language-text">energyPerSegment
+</code></pre><blockquote><p>[!WARNING]<br><code inline="">energyPerSegment</code> is also used by some Energy work costs, including anvil and smithing operations. Changing it has wider effects than changing only the regeneration interval.</p></blockquote><hr><h2>Prevent mining at zero Energy</h2><p>Set:</p><pre><code class="language-json">"allowMiningAtZero": false
+</code></pre><p>When Energy-based mining speed scaling is active, mining speed becomes zero at 0 Energy.</p><hr><h1>Validation</h1><p>The current configuration system validates important Energy values during loading and <code inline="">/eroded reload</code>.</p><p>Examples include:</p><ul><li><p><code inline="">maxEnergy</code> must be at least <code inline="">1</code>,</p></li><li><p>mining block counts must be at least <code inline="">1</code>,</p></li><li><p>tool multipliers must be at least <code inline="">1</code>,</p></li><li><p>Energy percentages must remain between <code inline="">0</code> and <code inline="">100</code>,</p></li><li><p><code inline="">reducedSpeedFromPercent</code> must be lower than <code inline="">fullSpeedFromPercent</code>,</p></li><li><p><code inline="">movementSpeedMultiplier</code> must remain between <code inline="">0.0</code> and <code inline="">1.0</code>,</p></li><li><p>Energy state thresholds must remain in the correct order.</p></li></ul><p>Invalid configuration values are rejected rather than silently being activated.</p><hr><blockquote><p>[!NOTE]<br>Server settings control actual Energy gameplay.</p><p>Client HUD settings control presentation and warning visibility.</p></blockquote><p>See also:</p><ul><li><p>[[Energy &amp; Stamina]]</p></li><li><p>[[Combat &amp; Movement Config]]</p></li><li><p>[[Crafting &amp; Quality Config]]</p></li></ul></body></html><!--EndFragment-->
+</body>
+</html>
