@@ -10,31 +10,43 @@ Welcome to the official documentation for **Eroded World**.
 
 ---
 
-## Current Version
+## Supported Minecraft Versions
+
+Eroded World is maintained for multiple Minecraft versions.
+
+Current supported version range:
 
 ```text
-Eroded World 1.1.0_1.21.6-1.21.8
+Minecraft 1.21.6 – 26.2
 ```
 
-Supported Minecraft versions:
+Current maintained branches include:
 
-```text
-1.21.6 – 1.21.8
-```
+- Minecraft 1.21.6 – 1.21.8
+- Minecraft 1.21.9
+- Minecraft 1.21.10
+- Minecraft 1.21.11
+- Minecraft 26.1 – 26.1.2
+- Minecraft 26.2
 
-Requirements:
+> [!NOTE]
+> A Minecraft 26.3 branch also exists, but it should be listed here as fully supported only after that build is confirmed for release.
 
-- Fabric Loader `0.16.10+`
-- Fabric API `0.128.2+`
-- Java `21+`
+General requirements:
+
+- Fabric Loader
+- Fabric API
+- Java 21+
+
+Exact Fabric Loader and Fabric API minimum versions can differ between Minecraft branches.
 
 > [!IMPORTANT]
 > **Cloth Config API is not required.**
 >
-> Eroded World now uses its own native JSON configuration system.
+> Eroded World uses its own native JSON configuration system.
 
 Eroded World is a **client + server mod**.  
-For multiplayer, install it on both the server and connecting clients.
+For multiplayer, install the matching Eroded World version on both the server and connecting clients.
 
 ---
 
@@ -294,15 +306,17 @@ See:
 | Property | Value |
 |---|---|
 | Mod ID | `eroded` |
-| Mod version | `1.1.0_1.21.6-1.21.8_rc.1` |
-| Minecraft | `1.21.6 – 1.21.8` |
+| Minecraft | `1.21.6 – 26.2` |
 | Loader | Fabric |
-| Fabric Loader | `0.16.10+` |
-| Fabric API | `0.128.2+` |
+| Fabric Loader | Version-dependent |
+| Fabric API | Version-dependent |
 | Java | `21+` |
 | Environment | Client + Server |
 | Configuration | Native JSON configuration |
 | Languages | English and Czech |
+
+> [!NOTE]
+> The exact Eroded World build number and dependency minimums depend on the selected Minecraft version.
 
 ---
 
