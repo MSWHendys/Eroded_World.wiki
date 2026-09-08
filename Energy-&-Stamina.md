@@ -1,5 +1,3 @@
-# Energy & Stamina
-
 Energy is the main physical resource that limits how much demanding activity a player can perform.
 
 It affects movement, combat actions, mining, crafting and recovery. The system is server-authoritative: the client displays synchronized information, but the server decides Energy consumption, recovery and restrictions.
