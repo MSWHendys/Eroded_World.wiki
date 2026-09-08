@@ -1,5 +1,3 @@
-# Core Systems
-
 **Eroded World** is built around several interconnected survival systems.
 
 Player actions affect both the character and the surrounding world. Energy limits physical activity, mining changes local territory, darkness makes light important, crafting develops over time, and death creates a recovery challenge instead of simply dropping everything on the ground.
