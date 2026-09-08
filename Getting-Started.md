@@ -1,5 +1,3 @@
-# Getting Started
-
 The world of **Eroded World** reacts to what players do.
 
 Mining, pollution, darkness, Energy, crafting quality and Territory Threat all affect long-term survival. The safest way to begin is to prepare at spawn, learn the Energy system and avoid damaging one area too quickly.
