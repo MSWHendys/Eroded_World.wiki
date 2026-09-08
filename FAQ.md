@@ -1,5 +1,3 @@
-# Frequently Asked Questions
-
 This page answers common questions about **Eroded World**.
 
 For detailed explanations, use the linked Wiki pages throughout this FAQ.
