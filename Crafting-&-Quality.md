@@ -1,5 +1,3 @@
-# Crafting & Quality
-
 Crafting in **Eroded World** is more than a vanilla recipe check.
 
 Supported crafting actions can:
