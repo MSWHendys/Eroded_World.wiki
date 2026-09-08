@@ -1,5 +1,3 @@
-# Mining & Collapse
-
 Mining is not only a source of resources.
 
 Eroded World remembers how heavily an area has been excavated. Repeated mining in the same territory gradually makes underground work more dangerous and can eventually trigger a cave collapse.
