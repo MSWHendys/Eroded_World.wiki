@@ -1,5 +1,3 @@
-# Death System
-
 Death in **Eroded World** creates a protected recovery objective instead of simply leaving the player's inventory on the ground.
 
 The current Death System includes:
