@@ -1,5 +1,3 @@
-# Loot System
-
 The **Eroded Loot System** adds an additional survival-loot layer to naturally found containers without replacing Minecraft's normal loot system.
 
 It works with:
