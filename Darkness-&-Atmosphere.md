@@ -1,5 +1,3 @@
-# Darkness & Atmosphere
-
 Darkness in **Eroded World** is a real survival condition.
 
 It is designed to make caves, nights and poorly lit environments dangerous even when the player increases normal Minecraft brightness settings.
