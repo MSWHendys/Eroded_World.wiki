@@ -1,5 +1,3 @@
-# Territory System
-
 The Territory System has two different roles in Eroded World:
 
 1. **Environmental Territory Cells** remember how players affect the world.
