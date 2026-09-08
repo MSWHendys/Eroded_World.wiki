@@ -1,305 +1,1647 @@
-This page answers common questions about surviving in **Eroded World**.
+# Frequently Asked Questions
 
-Eroded World is designed as a slower, harsher survival experience where energy, darkness, mining, death, crafting quality, and territory pressure all matter.
+This page answers common questions about **Eroded World**.
 
----
-
-## General Questions
-
-### What is the goal of Eroded World?
-
-Eroded World is a hardcore survival overhaul focused on atmosphere, risk, and long-term consequences.
-
-The goal is not only to gather resources, but to survive a world that reacts to your actions. Mining too much, ignoring darkness, exhausting your body, or entering dangerous territory unprepared can all lead to serious consequences.
+For detailed explanations, use the linked Wiki pages throughout this FAQ.
 
 ---
 
-### Is Eroded World only for singleplayer?
+# General
+
+## What is Eroded World?
+
+**Eroded World** is a Fabric survival overhaul built around a world that reacts to player activity.
+
+Its main systems include:
+
+- Energy & Stamina
+- mining fatigue and Cave Collapse
+- dangerous Darkness
+- Territory Threat and ecosystem degradation
+- Player Territory Claims
+- Crafting Growth and item Quality
+- Eroded Loot
+- Death Chest and Return Compass recovery
+
+Start here:
+
+[[Getting Started]]
+
+[[Core Systems]]
+
+---
+
+## Is Eroded World only for singleplayer?
 
 No.
 
-Eroded World is designed to work on servers. Most important gameplay systems are handled server-side, including energy, territory data, cave collapse logic, death recovery, and progression systems.
+Eroded World supports:
 
-This helps keep gameplay fair and synchronized for all players.
+- singleplayer
+- multiplayer servers
 
----
+Important gameplay state is handled server-side, while visual/client systems are synchronized where necessary.
 
-### Can I use Eroded World with other mods?
-
-Yes, but compatibility always depends on the specific modpack.
-
-Eroded World should work with many Fabric mods, especially when they do not heavily replace the same systems. Mods that add biomes, food, tools, structures, or mobs can often work well, but server owners should always test their modpack before release.
-
-World generation mods, food mods, and equipment mods may need balance adjustments in the Eroded World configs.
+For multiplayer, use the matching Eroded World build on the server and clients.
 
 ---
 
-### Is this mod made for the Mcstoryworld.cz server?
+## Which Minecraft versions are supported?
 
-Yes.
+Eroded World is maintained across multiple Minecraft branches.
 
-Eroded World was created as the core gameplay mod for the Mcstoryworld.cz survival server. It can be used elsewhere, but its systems are balanced around a challenging multiplayer survival experience.
+Current maintained builds span approximately:
 
----
+```text
+Minecraft 1.21.6 – 26.2
+```
 
-### Do I need the full modpack to join the server?
+The exact Fabric Loader and Fabric API requirements depend on the Minecraft branch.
 
-Yes.
-
-The server uses custom blocks, items, registries, recipes, networking, and gameplay systems. If your client is missing required mods or has incompatible versions, you may be kicked with a Registry Mismatch or missing dependency error.
-
-The recommended way to play is to download the official modpack from the server website.
+A 26.3 branch may also exist during development, but it should only be treated as a supported release once that build is confirmed.
 
 ---
 
-## Energy and Stamina
+## What dependencies do I need?
 
-### Why can't I sprint?
+Eroded World requires:
 
-You probably do not have enough energy.
+- Fabric Loader
+- Fabric API
+- Java 21+
 
-Sprinting consumes energy over time. If your energy becomes too low, the mod can stop you from sprinting or prevent you from starting a sprint until you recover.
+The exact minimum Loader/API version depends on the Minecraft branch.
 
-Eat food, rest, sleep, or use recovery items if available.
+**Cloth Config API is not required.**
 
----
-
-### Why can't I mine or work at zero energy?
-
-The server can block certain actions when your energy reaches zero.
-
-This prevents players from ignoring exhaustion completely. If your body is empty, you need to recover before continuing heavy work.
+Eroded World uses its own native JSON configuration system.
 
 ---
 
-### What happens when I become exhausted?
-
-When your energy becomes too low, you may enter a weakened state.
-
-Depending on config and current server settings, this can include:
-
-- reduced survival safety,
-- blocked sprinting,
-- fatigue effects,
-- warning messages,
-- collapse or recovery behavior,
-- inability to perform some actions safely.
-
----
-
-### How do I restore energy?
-
-Energy can be restored through several survival actions.
-
-Common recovery methods include:
-
-- eating food,
-- sleeping,
-- passive regeneration,
-- special recovery items,
-- Energy Drink,
-- Adrenaline Shot / Energy Stabilizer effects.
-
-The exact balance depends on the server config.
-
----
-
-### Does all food restore the same amount of energy?
+## Do I need Cardinal Components?
 
 No.
 
-Food can restore different amounts of energy depending on its category and preparation type.
-
-For example:
-
-- raw food is usually weaker,
-- cooked food is better,
-- prepared meals are stronger,
-- special foods can be much more effective,
-- dangerous or harmful food may apply penalties.
-
-Food mods such as Farmer's Delight can be especially useful because prepared meals are more valuable than simple snacks.
+Cardinal Components is not a direct dependency of the current Eroded World build.
 
 ---
 
-### What is the Energy Drink for?
+## Can I use Eroded World with other mods?
 
-Energy Drink is an emergency recovery item.
+Usually yes.
 
-It is meant to help when your energy is low, especially before dangerous travel, mining, or combat. It should not replace normal food and rest as your main recovery method.
+Mods that add:
 
----
+- food
+- tools
+- mobs
+- structures
+- biomes
+- blocks
 
-### What is the Adrenaline Shot or Energy Stabilizer for?
+can often work normally.
 
-The Adrenaline Shot is a temporary emergency tool.
+However, mods that replace the same gameplay systems may require testing and balance adjustments.
 
-It can give the player a short period of protection against energy-related failure. It is useful in dangerous situations, but it should be treated as a last-resort item, not a normal survival routine.
-
----
-
-## Combat and Movement
-
-### How does dodging work?
-
-Dodging is a movement mechanic that lets the player quickly move out of danger.
-
-It usually costs energy and has a cooldown. If you do not have enough energy, you may not be able to dodge.
+Always test a modpack before using it on a production server.
 
 ---
 
-### Why did my dodge fail?
+# Energy & Stamina
 
-A dodge can fail or be limited if:
+## What is the maximum Energy?
 
-- you do not have enough energy,
-- the dodge is on cooldown,
-- there is not enough space,
-- the path is blocked,
-- the mechanic is disabled in config,
-- the server rejected the movement for safety.
+Default:
 
----
+```text
+100 Energy
+```
 
-### Does sprinting drain energy?
+See:
 
-Yes, if sprint energy drain is enabled.
-
-Sprinting is not free in Eroded World. Long-distance travel, escaping mobs, or fighting while sprinting can exhaust you if you are not prepared.
+[[Energy & Stamina]]
 
 ---
 
-## Mining and Collapse
+## What are the default Energy states?
 
-### Why did my tunnel collapse?
+Default thresholds:
 
-The underground can become unstable when too much mining happens in an area.
+```text
+51–100% → Normal
+21–50%  → Tired
+1–20%   → Exhausted
+0%      → Empty
+```
 
-Mining increases local pressure. If that pressure becomes too high, and the area is deep enough or dangerous enough, the collapse system may trigger.
-
----
-
-### How do I prevent cave collapses?
-
-Use structural support.
-
-Blocks tagged or recognized as stabilizers can reduce or prevent collapse risk nearby. Logs are commonly used as tunnel supports, but the exact valid blocks depend on the modpack and tags.
-
-A safe mine should be supported, lit, and not over-mined too quickly.
+These thresholds are configurable.
 
 ---
 
-### Can collapses kill me?
+## Can I mine at 0 Energy?
+
+**Yes, by default.**
+
+The current default is:
+
+```json
+"allowMiningAtZero": true
+```
+
+At 0 Energy, mining continues at the configured critical speed.
+
+Default:
+
+```text
+10% mining speed
+```
+
+So reaching zero does not completely block block-breaking.
+
+---
+
+## Then what does `blockWorkAtZero` do?
+
+`energy.server.core.blockWorkAtZero` is used by Energy-aware work checks such as Crafting.
+
+With the default:
+
+```json
+"blockWorkAtZero": true
+```
+
+a Crafting operation can be rejected when the player cannot afford its Energy cost.
+
+Mining has its own setting:
+
+```json
+"allowMiningAtZero": true
+```
+
+and is handled separately.
+
+---
+
+## Why is mining slower when my Energy is low?
+
+Default mining-speed bands are:
+
+```text
+51–100% Energy → 100% speed
+21–50% Energy  → 50% speed
+0–20% Energy   → 10% speed
+```
+
+This is independent of the Energy amount consumed by each block.
+
+---
+
+## Why does mining with the wrong tool consume so much Energy?
+
+Eroded World distinguishes between:
+
+- hard blocks
+- soft blocks
+- suitable tools
+- slow tools
+- wrong tools
+
+Default hard-block values are especially punishing for an unsuitable tool:
+
+```text
+Hard block base: 1 Energy / 4 blocks
+Wrong-tool multiplier: ×20
+```
+
+Using the correct Vanilla tool class is therefore important.
+
+---
+
+## Does mining every block increase Territory mining state?
 
 Yes.
 
-A collapse can trap you, damage you, block your escape route, or expose you to hostile threats. Even if the collapse itself does not kill you directly, the situation after it can become deadly.
+A successfully player-broken block increases the local Environmental Territory's mining activity and `miningScore`.
+
+Certain blocks such as ores and substantial stone/base material can add additional mining pressure.
+
+See:
+
+[[Territory System]]
 
 ---
 
-### Are collapses random?
+## How do I restore Energy?
 
-Not completely.
+Current recovery methods include:
 
-Collapse chance is influenced by local conditions such as mining pressure, depth, threat level, cooldowns, and nearby stabilizers.
+- passive regeneration
+- eating food
+- sleeping
+- Energy Drink
 
-This means careless mining increases risk, while careful preparation reduces it.
+Default passive regeneration:
 
----
+```text
++1 Energy every 15 seconds
+```
 
-### Why did a mob appear after a collapse?
-
-Some collapse events can also create or reveal hostile danger.
-
-This represents the idea that disturbing the underground can wake up or expose threats buried in the world.
-
----
-
-## Territory and Ecosystem
-
-### What is the Territory system?
-
-The Territory system lets the world remember player activity.
-
-Areas affected by mining, pollution, disturbance, or repeated danger can become more threatening over time. This creates a world that reacts to player behavior instead of staying static.
+Sleeping restores Energy to full by default.
 
 ---
 
-### What is threat?
+## Does every food restore the same Energy?
 
-Threat is a local danger value.
+No.
 
-Higher threat can make an area more dangerous by affecting systems such as:
+Food is categorized and modified according to preparation.
 
-- cave collapse risk,
-- hostile mob behavior,
-- special mob spawning,
-- ecosystem decay,
-- darkness pressure,
-- mutated mob strength.
+Default base categories include:
 
----
+| Category | Base Energy |
+|---|---:|
+| Fruit | `2` |
+| Vegetable | `2` |
+| Grain | `3` |
+| Meat | `4` |
+| Fish | `3` |
+| Meal | `6` |
 
-### How does mining affect territory?
+Preparation multipliers include:
 
-Mining increases local mining pressure.
+```text
+Raw       ×0.6
+Cooked    ×1.2
+Processed ×1.5
+Special   ×2.0
+```
 
-If players mine heavily in one area, that area can become unstable and more dangerous. This encourages safer mining methods, support structures, and spreading out resource gathering.
-
----
-
-### What is ecosystem decay?
-
-In dangerous or heavily disturbed areas, the environment can begin to degrade.
-
-This may include visual or gameplay effects such as damaged grass, weakened natural areas, loss of healthy terrain, or a more hostile atmosphere.
-
----
-
-### Can damaged areas recover?
-
-Yes, depending on config and threat level.
-
-If the area becomes calm enough, some ecosystem damage can recover over time. However, certain damage may become permanent or harder to reverse depending on the server settings.
+Food-poisoning-tagged food can instead remove Energy.
 
 ---
 
-### What are mutated mobs?
+## What does sleeping do?
 
-Mutated mobs are stronger or more dangerous versions of normal enemies.
+By default, waking from sleep restores the player's Energy to maximum.
 
-In high-threat areas, hostile mobs may receive special titles, buffs, or behavior changes. These mobs are meant to make corrupted or overused areas feel more dangerous.
+Config:
 
----
-
-## Darkness and Mobs
-
-### Why is it so dark even with brightness at maximum?
-
-Eroded World uses a True Darkness system.
-
-Darkness is intended to be a real gameplay mechanic, not just a visual setting. In dangerous dark areas, brightness settings alone should not be enough to remove the threat.
-
-You are expected to use light sources.
+```json
+"sleepRestoresFull": true
+```
 
 ---
 
-### Why do I hear a heartbeat in the dark?
+## What does the Energy Drink do?
 
-The heartbeat is a warning effect.
+The Energy Drink restores Energy to maximum.
 
-It means the darkness system considers your situation dangerous or stressful. You should find light, leave the area, or prepare for possible danger.
+It requires Vanilla XP Level 10 to craft, but the XP levels are not consumed.
+
+See:
+
+[[Special Items & Blocks]]
 
 ---
 
-### Can I disable the heartbeat?
+## What does the Energy Stabilizer do?
 
-Players can adjust heartbeat volume and delay with Eroded World sound commands, if enabled on the server.
+The Energy Stabilizer is internally registered as:
+
+```text
+eroded:adrenaline_shot
+```
+
+It temporarily prevents normal Energy consumption.
+
+Default duration:
+
+```text
+120 seconds
+```
+
+It also requires Vanilla XP Level 10 to craft without consuming the levels.
+
+---
+
+## What happens at 0 Energy?
+
+Reaching zero triggers **Energy Collapse**.
+
+Default behavior:
+
+```text
+Duration: 5 seconds
+Movement speed: 50%
+Sprint stopped
+```
+
+The player recovers from Collapse with:
+
+```text
+1 Energy
+```
+
+---
+
+# Sprint & Dodge
+
+## Does sprinting consume Energy?
+
+Yes, by default.
+
+Current default:
+
+```text
+1 Energy every 10 ticks
+```
+
+At normal 20 TPS:
+
+```text
+≈ 2 Energy per second
+```
+
+---
+
+## Why did sprinting stop before I reached exactly 0 Energy?
+
+Default:
+
+```json
+"minEnergyToSprint": 2
+```
+
+With:
+
+```json
+"stopSprintWhenEmpty": true
+```
+
+the custom sprint system stops sprinting when Energy falls below this threshold.
+
+The setting name says "Empty", but the actual check uses `minEnergyToSprint`.
+
+---
+
+## How do I dodge?
+
+Quickly double-tap a movement key:
+
+```text
+W W → forward
+S S → backward
+A A → left
+D D → right
+```
+
+The second press must occur within approximately:
+
+```text
+250 ms
+```
+
+---
+
+## What is the default dodge cost?
+
+Default:
+
+```text
+15 Energy
+```
+
+Cooldown:
+
+```text
+60 ticks = 3 seconds
+```
+
+Maximum distance:
+
+```text
+2.8 blocks
+```
+
+---
+
+## Why did my dodge fail?
+
+Common reasons:
+
+- not enough Energy
+- dodge cooldown still active
+- no collision-safe destination
+- backward dodge disabled
+- sideways dodge disabled
+- dodge system disabled
+
+The server searches for a safe horizontal destination rather than blindly teleporting the full distance.
+
+---
+
+# Mining & Cave Collapse
+
+## Why did my tunnel collapse?
+
+Cave Collapse is primarily driven by local:
+
+```text
+miningScore
+```
+
+and mining conditions.
+
+Default requirements include:
+
+```text
+miningScore >= 250
+Y <= 50
+```
+
+plus cooldown and chance checks.
+
+Territory Threat is **not** the direct collapse-chance tier selector.
+
+See:
+
+[[Mining & Collapse]]
+
+---
+
+## What are the default collapse chances?
+
+Current default tiers:
+
+```text
+miningScore 250–499  → 8%
+miningScore 500–999  → 18%
+miningScore 1000+    → 35%
+```
+
+The first tier begins only after `miningThreshold` is reached.
+
+---
+
+## How do I protect a tunnel from collapse?
+
+Use valid stabilizer blocks overhead.
+
+Current stabilizers use:
+
+```text
+#eroded:stabilizers
+```
+
+A support should be approximately:
+
+```text
+2–4 blocks above the player's feet
+```
+
+Default horizontal search radius:
+
+```text
+8 blocks
+```
+
+The held Warding Lamp can also block a Cave Collapse.
+
+---
+
+## Can I set `stabilizerRadius` above 8?
+
+The config validator currently allows values up to:
+
+```text
+32
+```
+
+but the active Cave Collapse handler caps the effective radius at:
+
+```text
+8
+```
+
+So values above 8 currently provide no additional protection.
+
+---
+
+## Does `miningScore` decay over time?
+
+Not gradually by itself.
+
+Normal mining/pollution/forestation counters can decay or recover, but persistent `miningScore` is not directly reduced by ordinary ecosystem recovery.
+
+However, the entire inactive Environmental Territory Cell can eventually be removed by **State Pruning**.
+
+Default retention:
+
+```text
+432000 ticks
+≈ 6 hours of server world time
+```
+
+Once the whole cell is pruned, its `miningScore` is forgotten with it.
+
+---
+
+## Why did a mob appear during a collapse?
+
+A real unblocked collapse can also spawn a hostile mob.
+
+Default chance:
+
+```text
+25%
+```
+
+Possible collapse mobs include Vanilla hostile types such as:
+
+- Zombie
+- Skeleton
+- Spider
+- Creeper
+
+---
+
+# Territory & Ecosystem
+
+## What is an Environmental Territory Cell?
+
+The world is divided into persistent environmental cells.
+
+Each cell currently covers:
+
+```text
+3 × 3 chunks
+```
+
+or approximately:
+
+```text
+48 × 48 blocks
+```
+
+The cell tracks values such as:
+
+- mining
+- pollution
+- forestation
+- `miningScore`
+- activity timing
+- collapse timing
+
+---
+
+## What is Territory Threat?
+
+Threat is a local value:
+
+```text
+0.0–1.0
+```
+
+It is calculated from environmental state such as:
+
+- mining pressure
+- pollution
+- forestation
+- Mining Score contribution
+
+Higher Threat affects systems including:
+
+- ecosystem degradation
+- mutated mob behavior
+- Light Eater activation
+- Territory-driven mob behavior/spawning
+
+---
+
+## Does Threat directly control Cave Collapse chance?
+
+No.
+
+The current Cave Collapse chance tiers use:
+
+```text
+miningScore
+```
+
+not Threat.
+
+Threat and `miningScore` are related through the broader Territory system, but they are not interchangeable.
+
+---
+
+## Does Threat directly make the player's screen darker?
+
+No.
+
+Player dangerous Darkness is primarily based on actual:
+
+- Block Light
+- Sky Light
+
+Territory Threat becomes relevant to advanced hostile behavior such as Light Eaters.
+
+---
+
+## Can damaged ecosystem areas recover?
+
+Yes.
+
+Default recovery requires:
+
+- the area to be calm long enough
+- Threat at or below the regeneration threshold
+
+Default:
+
+```text
+Calm-down delay: 1200 ticks = 60 seconds
+Regeneration Threat: <= 0.30
+```
+
+Recovery can reduce ordinary mining/pollution pressure and regrow some terrain.
+
+It does not directly subtract from `miningScore`.
+
+---
+
+## What are mutated mobs?
+
+Territory-spawned Eroded mobs can receive an internal mutated tag when local Threat is high enough.
+
+Default threshold:
+
+```text
+Threat > 0.40
+```
+
+Mutated mobs can interact with additional systems such as Light Eater behavior.
+
+---
+
+# Player Territory Claims
+
+## Are Environmental Territory Cells the same thing as Player Claims?
+
+No.
+
+They are separate systems.
+
+### Environmental Territory
+
+Tracks world pressure and danger.
+
+### Player Territory Claim
+
+Protects a player's built area.
+
+See:
+
+[[Territory System]]
+
+---
+
+## How do I create a Player Claim?
+
+Use:
+
+- Territory Anchor
+- Territory Module
+
+Place the Anchor and activate the pending claim with a Territory Module.
+
+Default activation delay:
+
+```text
+60 seconds
+```
+
+---
+
+## How large is a default Player Claim?
+
+Default radius:
+
+```text
+10 blocks
+```
+
+This creates approximately:
+
+```text
+21 × 21 blocks
+```
+
+horizontally.
+
+The claim protects the vertical column through all Y levels.
+
+---
+
+## How many claims can I have?
+
+Default:
+
+```text
+4 claims per player
+```
+
+Current special behavior:
+
+```text
+maxClaimsPerPlayer <= 0
+```
+
+means unlimited claims.
+
+---
+
+## Can claims overlap?
+
+Not by default.
+
+```json
+"preventPlayerClaimOverlap": true
+```
+
+prevents new claim areas from overlapping existing claims.
+
+---
+
+## Can trusted players use my claim?
+
+Yes.
+
+Per-player claim permissions include:
+
+```text
+BUILD
+BREAK
+CONTAINERS
+REDSTONE
+FIRE
+ENTITIES
+```
+
+---
+
+## Can a trusted player break my Territory Anchor?
+
+No, not in normal Survival gameplay.
+
+The Anchor itself is owner-protected.
+
+A trusted `BREAK` permission does not grant permission to remove the owner's Anchor.
+
+---
+
+## Can an OP bypass Player Claims in Survival?
+
+Not automatically.
+
+Current Player Claim bypass is based on:
+
+```json
+"claimCreativeBypass": true
+```
+
+So Creative mode can bypass claims when enabled.
+
+Simply being OP while remaining in Survival does not provide the normal Player Claim bypass.
+
+This is different from Spawn Protection.
+
+---
+
+## Can OP bypass Spawn Protection?
+
+By default, yes.
+
+Spawn Protection defaults include:
+
+```json
+"bypassOP": true,
+"bypassCreative": true
+```
+
+---
+
+# Darkness
+
+## Why is the screen so dark even with Minecraft brightness at maximum?
+
+Eroded World has its own visual Darkness system.
+
+The server considers the player to be in dangerous darkness when:
+
+```text
+max(Block Light, Sky Light) < 3
+```
+
+The client then smoothly applies Eroded World's Darkness effect.
+
+Minecraft brightness alone is not intended to remove this mechanic.
+
+See:
+
+[[Darkness & Atmosphere]]
+
+---
+
+## Why do I hear a heartbeat?
+
+Heartbeat warns that the client Darkness state has become dangerous enough to latch.
+
+Its speed changes with local darkness.
+
+Default interval range:
+
+```text
+40–120 ticks
+≈ 2–6 seconds
+```
+
+---
+
+## Can I change the heartbeat?
+
+Yes.
 
 Use:
 
 ```mcfunction
-/eroded sound info
 /eroded sound volume <1-10>
+```
+
+```mcfunction
 /eroded sound delay <1-10>
+```
+
+```mcfunction
+/eroded sound info
+```
+
+```mcfunction
 /eroded sound reset
+```
+
+These commands are player-accessible.
+
+---
+
+## Why are mobs running away from light?
+
+Normal hostile mobs can use the Eroded light-fear system.
+
+Default fear threshold:
+
+```text
+Block Light >= 4
+```
+
+This behavior does not require high Territory Threat.
+
+---
+
+## Why is a mob destroying torches?
+
+That is the **Light Eater** system.
+
+Current requirements include:
+
+- hostile mob
+- mutated Eroded tag
+- enough Territory Threat
+- nearby supported light source
+
+Default Light Eater Threat requirement:
+
+```text
+0.60
+```
+
+---
+
+## Which lights can Light Eaters destroy?
+
+The currently audited build recognizes:
+
+- Torch
+- Wall Torch
+- Soul Torch
+- Soul Wall Torch
+- Lantern
+- Soul Lantern
+- Campfire
+- Soul Campfire
+
+---
+
+## Why is the Light Eater not destroying the Eroded Torch?
+
+In the currently audited build, the Light Eater target list does not include:
+
+```text
+eroded:eroded_torch
+eroded:eroded_wall_torch
+```
+
+So this is currently an implementation limitation rather than a config problem.
+
+---
+
+## What does the Warding Lamp do?
+
+While held, the Warding Lamp can:
+
+- provide dynamic light
+- suppress visual Darkness
+- interfere with hostile targeting
+- suppress nearby Light Eaters
+- block Cave Collapse
+
+When placed, it acts as a one-use emergency monster-clearing device in approximately an 8-block radius and destroys itself.
+
+See:
+
+[[Special Items & Blocks]]
+
+---
+
+## How long does the Warding Lamp last?
+
+Default:
+
+```text
+120 seconds
+```
+
+of active held-light use.
+
+---
+
+## How does the Eroded Torch recharge?
+
+Default maximum held-light charge:
+
+```text
+~120 seconds
+```
+
+Default recharge:
+
+```text
+~1 second of charge per second
+```
+
+Inventory torches recharge automatically.
+
+A held torch can also recharge while inactive when enabled in config.
+
+---
+
+# Crafting & Quality
+
+## Why does crafting consume Energy?
+
+Eroded World can assign an Energy cost based on:
+
+- highest recognized input material tier
+- recipe difficulty
+- predicted Quality
+
+The highest material tier is used.
+
+Ingredient costs are not simply added together.
+
+See:
+
+[[Crafting & Quality]]
+
+---
+
+## What are Crafting Growth skills?
+
+Eroded World currently tracks:
+
+```text
+Woodworking
+Smelting
+```
+
+Each skill ranges from:
+
+```text
+0–100
+```
+
+Crafting grants progressively less CG as the skill rises.
+
+---
+
+## How is item Quality calculated?
+
+Current Quality uses approximately:
+
+```text
+Woodworking CG
++ Smelting CG
++ Input Quality adjustment
+```
+
+Default thresholds:
+
+```text
+Below 40  → Poor
+40–119     → Standard
+120+       → Excellent
+```
+
+---
+
+## Does Quality increase weapon damage or armor strength?
+
+No.
+
+Current Quality primarily modifies:
+
+```text
+maximum durability
+```
+
+Default durability multipliers:
+
+```text
+Poor      ×0.65
+Standard  ×1.00
+Excellent ×1.40
+```
+
+---
+
+## Do normal ingredients count toward input Quality?
+
+Yes, in the current implementation.
+
+An ingredient without an explicit Eroded Quality component resolves as:
+
+```text
+Standard
+```
+
+for input-Quality averaging.
+
+So normal ingredients can dilute the effect of an Excellent or Poor Quality component ingredient.
+
+---
+
+## Why can't I put a Poor item in the Anvil?
+
+Poor Quality items are currently blocked from normal Anvil result generation when Quality integration is enabled.
+
+---
+
+## Does Anvil use reduce Quality?
+
+Yes.
+
+Current degradation:
+
+```text
+Excellent → Standard
+Standard  → Poor
+Poor      → Poor
+```
+
+The current implementation applies this on valid Anvil output take, not only narrowly detected durability repairs.
+
+---
+
+## Does Smithing increase CG and calculate new Quality?
+
+Not currently.
+
+The Smithing integration currently applies Eroded Energy cost but does not run the full normal Crafting Table:
+
+- CG gain
+- input-Quality calculation
+- final Quality application
+
+pipeline.
+
+---
+
+## Why do some recipes require XP Level 10?
+
+Current special recipes requiring Vanilla XP Level 10 are:
+
+- Energy Drink
+- Energy Stabilizer
+- Warding Lamp
+
+The levels are checked but not consumed.
+
+---
+
+## When should an Eroded recipe unlock?
+
+Eroded custom recipes are intended to unlock after the player obtains one of the relevant recipe ingredients.
+
+If the recipe can be crafted but remains permanently locked in the recipe book, verify that the server and client are running the matching corrected Eroded World build for that Minecraft branch.
+
+---
+
+# Loot
+
+## Does Eroded World replace Vanilla chest loot?
+
+No.
+
+Eroded World adds extra loot into random empty slots.
+
+Existing Vanilla/structure loot remains in the chest.
+
+See:
+
+[[Loot System]]
+
+---
+
+## What does `erodedLootChance = 0.5` mean?
+
+For a normal natural chest/barrel, the first open performs one global Eroded roll.
+
+Default:
+
+```text
+50%
+```
+
+If it fails:
+
+- no Eroded loot is generated
+- the container is remembered as searched
+- later players do not get another global reroll
+
+---
+
+## Does every player get a private loot chest?
+
+No.
+
+A successfully Eroded-generated container can run the generator once for each player's first open, but everyone sees the same physical shared inventory.
+
+It is not per-player private loot.
+
+---
+
+## Does `maxItemsPerChest = 5` guarantee five Eroded items?
+
+No.
+
+It means:
+
+```text
+up to 5 generation attempts
+```
+
+An attempt can fail because:
+
+- the selected loot entry fails its own chance
+- the randomly selected slot is already occupied
+
+---
+
+## Are loot entry `chance` values selection weights?
+
+No.
+
+Each attempt first randomly selects one entry from the list.
+
+Only then is that entry's own `chance` rolled.
+
+---
+
+## Can I farm Eroded loot by placing my own chests?
+
+No.
+
+Player-placed chests and barrels are tracked and excluded from automatic Eroded generation.
+
+---
+
+## Why can't I break a natural chest before opening it?
+
+Unsearched natural chests/barrels are protected from normal non-OP breaking so their first-open Eroded decision cannot be bypassed by simply destroying the container.
+
+Opening it is still allowed.
+
+---
+
+## What is `/eroded chest`?
+
+It gives an operator a specially tagged chest for custom Eroded loot placement.
+
+Requires:
+
+```text
+OP level 2
+```
+
+An admin Eroded Loot Chest bypasses the normal first global `erodedLootChance`.
+
+---
+
+## Why are generated tools always Poor Quality?
+
+In the current generator, applicable damageable non-block loot items are assigned:
+
+```text
+Poor Quality
+```
+
+The loot entry's `quality` field currently exists in config data but is not used by the generator.
+
+---
+
+# Death & Recovery
+
+## What happens to my inventory when I die?
+
+Eroded World tries to capture the normal death drops and store them inside a protected Death Chest.
+
+If a safe Death Chest cannot be created, the system falls back to Vanilla drops instead of silently deleting the inventory.
+
+See:
+
+[[Death System]]
+
+---
+
+## Does the Return Compass go inside the Death Chest?
+
+No.
+
+Return Compass items are excluded from Death Chest storage.
+
+The player receives/uses the compass as the recovery tool.
+
+---
+
+## Who can open my Death Chest?
+
+The Death Chest is owner-protected.
+
+It is not a public Eroded Loot Chest.
+
+---
+
+## How long does my Death Chest last?
+
+By default, protection time is distance-based.
+
+Current defaults:
+
+```text
+Minimum: 3 minutes
+Maximum: 20 minutes
++0.01 minute per block
+```
+
+The distance is measured between the Death Chest and the player's usable respawn location.
+
+---
+
+## Does `chest.protectionTicks = 6000` mean every chest lasts 5 minutes?
+
+Not with the default config.
+
+`chest.protectionTicks` is used only when:
+
+```json
+"distanceBased": false
+```
+
+With the default:
+
+```json
+"distanceBased": true
+```
+
+the distance-based settings determine the time.
+
+---
+
+## Does Death Chest time stop while the server is offline?
+
+No.
+
+Expiry uses a persistent wall-clock timestamp.
+
+So normal server restart/offline time does not reset the timer.
+
+---
+
+## What if the Death Chest chunk is unloaded when it expires?
+
+The system does not force-load the chunk.
+
+Cleanup waits until the chunk becomes loaded again.
+
+---
+
+## What happens when I close the Death Chest recovery GUI?
+
+Any items still left in the recovery interface are dropped at the Death Chest location.
+
+The Death Chest, hologram and persistent recovery record are then removed.
+
+So make sure you take what you want before closing the final recovery interface.
+
+---
+
+## What if I have multiple active Death Chests?
+
+The current active-memory selection favors the chest with the greatest stored item count.
+
+It is based on item count, not rarity/value tiers.
+
+---
+
+## What happens to my Energy after death?
+
+Current hard-coded normal death behavior restores:
+
+```text
+55% of maximum Energy
+```
+
+With the default maximum of 100:
+
+```text
+55 Energy
+```
+
+---
+
+## Is there Respawn Protection?
+
+Yes.
+
+Default:
+
+```text
+30 seconds
+```
+
+It can:
+
+- prevent incoming damage
+- clear nearby hostile targets
+- keep mobs from immediately retargeting the player
+
+If `cancelOnAttack = true`, attacking ends the protection and the triggering attack is rejected.
+
+---
+
+## What is Darkness Break?
+
+With an active Return Compass:
+
+```text
+Sneak + Right Click
+```
+
+can temporarily reduce visual Darkness.
+
+Defaults:
+
+```text
+Duration: 8 seconds
+Cooldown: 30 seconds
+Maximum Darkness: 0.25
+```
+
+By default, a valid active Death Memory is required.
+
+---
+
+## Can the Return Compass be used as a weapon?
+
+Yes, by default.
+
+Current special damage:
+
+```text
+8 damage = 4 hearts
+```
+
+Cooldown:
+
+```text
+13 ticks
+```
+
+It can target hostile mobs and players by default.
+
+A valid active Death Memory is required unless config changes that rule.
+
+---
+
+# Configuration
+
+## Where are Eroded World config files?
+
+```text
+config/ErodedWorld/
+```
+
+Current files:
+
+```text
+combat.json
+crafting.json
+darkness.json
+death.json
+energy.json
+loot.json
+territory.json
+```
+
+See:
+
+[[Configuration Guide]]
+
+---
+
+## Do I need Cloth Config to edit Eroded World settings?
+
+No.
+
+The current mod uses its own native JSON configuration handling.
+
+---
+
+## How do I reload configs?
+
+Use:
+
+```mcfunction
+/eroded reload
+```
+
+Requires:
+
+```text
+OP level 2
+```
+
+---
+
+## What happens if one config file contains invalid JSON?
+
+The reload is transactional.
+
+If any of the seven config files is invalid:
+
+- the invalid file is preserved in an `.invalid` backup
+- Eroded World attempts to restore the last valid version
+- the reload fails as one transaction
+- valid edits in other files are not partially activated during that failed reload
+
+The server keeps using the previous runtime configuration.
+
+---
+
+## Does Eroded World keep config backups?
+
+Yes.
+
+The native system maintains:
+
+```text
+.last-good/
+```
+
+for validated snapshots.
+
+Malformed administrator files are preserved under:
+
+```text
+.invalid/<timestamp>/
+```
+
+---
+
+## What happens when a new config key is added in a later Eroded World version?
+
+The current migration system recursively adds missing keys while preserving:
+
+- existing configured values
+- unknown legacy keys
+
+So updating the mod should not require deleting all existing config files just to obtain new settings.
+
+---
+
+## Can I write `tru`, `fajse`, `TRUE` or similar values in JSON?
+
+No. :)
+
+Valid JSON boolean literals are exactly:
+
+```json
+true
+false
+```
+
+Invalid literals are rejected by the strict JSON validator.
+
+---
+
+# Commands & Debugging
+
+## How do I see my Energy HUD somewhere else?
+
+Use:
+
+```mcfunction
+/eroded icon <position>
+```
+
+Available positions include:
+
+```text
+left_down
+right_down
+center_down
+left_up
+right_up
+center_up
+```
+
+---
+
+## What does F6 do?
+
+F6 toggles the **Territory Debug Overlay**.
+
+It displays development/debug information for systems such as:
+
+- Territory
+- Energy
+- Crafting Growth
+- Quality prediction
+
+The current overlay is primarily intended for integrated singleplayer testing because it accesses the local singleplayer server.
+
+It is not a normal dedicated-server admin GUI.
+
+---
+
+## Is the F6 Quality prediction always exact?
+
+Not in the currently audited build.
+
+The debug overlay's predicted Quality calculation does not exactly match the real Crafting Quality resolver.
+
+Use the actual crafted result as the source of truth.
+
+---
+
+# Known Current-Build Limitations
+
+The following behaviors were found during the current Wiki/code audit:
+
+- Light Eater currently does not target the Eroded Torch block.
+- Warding Lamp dynamic light uses configurable `undergroundY` (`60` by default), while one hostile-targeting check currently uses hard-coded `Y < 50`.
+- Cave Collapse validates `stabilizerRadius` up to `32`, but effective radius is capped at `8`.
+- Loot entry `quality` is currently ignored; supported generated equipment becomes Poor.
+- Disabling `loot.enabled` stops loot generation, but the current Loot break-protection path does not consistently check that switch.
+- F6 Quality prediction does not exactly match the real Crafting Quality formula.
+- Anvil Quality degradation runs on valid Anvil output take rather than only narrowly detected repairs.
+
+These are implementation notes for the currently audited build, not intended general design rules for all future versions.
+
+---
+
+# Still Need Help?
+
+Use the detailed Wiki pages:
+
+- [[Getting Started]]
+- [[Core Systems]]
+- [[Energy & Stamina]]
+- [[Mining & Collapse]]
+- [[Darkness & Atmosphere]]
+- [[Territory System]]
+- [[Crafting & Quality]]
+- [[Loot System]]
+- [[Death System]]
+- [[Special Items & Blocks]]
+- [[Commands]]
+- [[Configuration Guide]]
