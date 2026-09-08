@@ -1,5 +1,3 @@
-# Commands
-
 The main Eroded World command root is:
 
 ```mcfunction
