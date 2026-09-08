@@ -1,5 +1,3 @@
-# Configuration Guide
-
 Eroded World uses its own **native JSON configuration system**.
 
 It does **not** require Cloth Config API or AutoConfig for configuration handling.
