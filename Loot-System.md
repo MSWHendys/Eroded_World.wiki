@@ -1,73 +1,98 @@
-# loot.json
+# Loot System
 
-Configuration file:
+The **Eroded Loot System** adds an additional survival-loot layer to naturally found containers without replacing Minecraft's normal loot system.
+
+It works with:
+
+- chests
+- double chests
+- barrels
+- admin-created Eroded Loot Chests
+
+The system tracks containers persistently so the same world container is not treated as a brand-new discovery every time it is opened.
+
+For configuration values and the complete loot table, see:
+
+[[Loot System Config]]
+
+---
+
+# How Natural Containers Work
+
+A naturally generated chest or barrel is treated as an **unsearched world container** until a player opens it for the first time.
+
+Default Eroded Loot chance:
 
 ```text
-config/ErodedWorld/loot.json
+50%
 ```
 
-This file controls the additional **Eroded Loot** system for eligible chests and barrels.
-
-The system does not replace vanilla loot tables. Instead, it can add extra Eroded World loot when a supported container is opened.
-
----
-
-# Global Settings
-
-| Setting | Default | Meaning |
-|---|---:|---|
-| `enabled` | `true` | Enables or disables the Eroded Loot system. |
-| `maxItemsPerChest` | `5` | Maximum number of loot-generation attempts made during one Eroded loot generation. |
-| `erodedLootChance` | `0.5` | Chance that an unmarked world chest or barrel becomes an Eroded-generated container on its first opening. |
-
----
-
-## enabled
-
-Default:
-
-```json
-"enabled": true
-```
-
-When disabled, Eroded World does not add its extra loot to containers.
-
-Vanilla container behavior remains unchanged.
-
----
-
-# erodedLootChance
-
-Default:
+Config:
 
 ```json
 "erodedLootChance": 0.5
 ```
 
-This is the initial Eroded Loot roll for a normal eligible world container.
-
-With the default value:
-
-```text
-0.5 = 50%
-```
-
-When an unmarked chest or barrel is opened for the first time:
-
-1. Eroded World checks whether it was placed by a player.
-2. Player-placed containers are ignored.
-3. A normal world container rolls `erodedLootChance`.
-4. If the roll succeeds, the container is marked as Eroded-generated.
-5. The Eroded loot generator runs.
-
-If the first roll fails, that normal container does not keep rerolling for future players.
-
-> [!NOTE]
-> Admin Eroded Loot Chests and containers already marked as Eroded-generated do not use `erodedLootChance` again.
+On the first open, Eroded World performs one global decision for that physical container.
 
 ---
 
-# maxItemsPerChest
+## First Open: Successful Roll
+
+If the roll succeeds:
+
+```text
+random <= erodedLootChance
+```
+
+the container becomes an:
+
+```text
+Eroded-generated container
+```
+
+Eroded loot is added to available empty slots.
+
+The container remains marked as Eroded-generated in persistent world data.
+
+---
+
+## First Open: Failed Roll
+
+If the first global roll fails:
+
+- no Eroded loot is generated
+- the container is remembered as already searched
+- future players do not receive another global Eroded Loot chance
+
+So:
+
+```text
+The 50% chance is per natural container,
+not per player.
+```
+
+There is no later reroll for a normal container whose first Eroded roll failed.
+
+---
+
+# Existing Vanilla Loot Is Not Replaced
+
+Eroded World does **not** clear the chest and rebuild the entire inventory.
+
+The Eroded generator only attempts to insert additional loot into:
+
+```text
+random empty slots
+```
+
+Existing items remain in the container.
+
+This allows normal Minecraft or structure loot to coexist with Eroded loot.
+
+---
+
+# maxItemsPerChest Is an Attempt Limit
 
 Default:
 
@@ -75,166 +100,412 @@ Default:
 "maxItemsPerChest": 5
 ```
 
-Despite the setting name, this is currently the maximum number of **generation attempts**, not a guaranteed number of item stacks added to the container.
+This does **not** guarantee five Eroded item stacks.
 
-For every attempt, the generator:
-
-1. randomly selects one entry from the `loot` list,
-2. rolls that entry's `chance`,
-3. creates a random stack between `1` and `maxStack`,
-4. chooses a random inventory slot,
-5. inserts the stack only if that slot is empty.
-
-Because of this, the actual number of added stacks can be lower than `maxItemsPerChest`.
-
-An attempt can produce no item when:
-
-- the entry chance fails,
-- the item ID is invalid,
-- the randomly selected slot is already occupied.
-
-Default maximum:
+It means the generator performs at most:
 
 ```text
-5 attempts
+5 generation attempts
 ```
 
-Allowed configuration range:
+for that opening.
 
-```text
-0–54
-```
-
-Setting it to `0` disables actual item generation even if the Eroded Loot system itself remains enabled.
+An attempt can produce nothing.
 
 ---
 
-# Loot Entries
+# One Loot Attempt
 
-The `loot` array defines the available Eroded loot entries.
+Each generation attempt currently works like this:
 
-Example:
+1. randomly choose **one entry** from the configured loot list
+2. roll that entry's individual `chance`
+3. if successful, choose a random amount from `1` to `maxStack`
+4. clamp the amount to the item's real Minecraft stack limit
+5. choose one random container slot
+6. insert the stack only if that slot is empty
+
+If the selected slot is occupied:
+
+```text
+the attempt is lost
+```
+
+The generator does not search for another empty slot during that attempt.
+
+---
+
+# Loot Entry Chance Is Not a Weight
+
+Every configured loot entry has an equal chance to be selected by the initial random entry choice.
+
+After selection, its own:
+
+```json
+"chance"
+```
+
+value is rolled.
+
+So this:
 
 ```json
 {
   "item": "minecraft:bread",
   "maxStack": 4,
-  "chance": 0.6,
-  "quality": false
+  "chance": 0.6
 }
 ```
 
-Each entry contains:
+does **not** mean bread receives 60% of the loot-table selection weight.
 
-| Setting | Meaning |
-|---|---|
-| `item` | Minecraft item identifier. |
-| `maxStack` | Maximum randomly generated amount for this entry. |
-| `chance` | Acceptance probability after this entry has already been randomly selected. |
-| `quality` | Present in the config structure, but currently not used by the loot generator. |
+It means:
+
+```text
+Bread must first be randomly selected from the entire list,
+then it has a 60% chance to pass its own roll.
+```
+
+Rare entries are therefore rare because their post-selection success chance is lower.
 
 ---
 
-# How Entry Selection Works
+# Generated Containers and Multiple Players
 
-`chance` is **not a selection weight**.
+Once a natural container successfully becomes Eroded-generated, its behavior changes.
 
-The current algorithm works in two steps.
-
-## Step 1 – Random entry selection
-
-Every entry in the `loot` list has the same chance of being selected initially.
-
-For example, if the list contains:
+Each player can trigger Eroded generation:
 
 ```text
-50 entries
+once per generated container
 ```
 
-each entry has approximately:
+when they open it for the first time.
 
-```text
-1 / 50
-```
+However, the inventory itself is still shared.
 
-chance to be selected for a particular attempt.
-
-## Step 2 – Entry chance
-
-After an entry is selected, its own:
-
-```text
-chance
-```
-
-value is rolled.
+This is **not** a private per-player loot inventory.
 
 Example:
 
-```json
-{
-  "item": "minecraft:golden_apple",
-  "maxStack": 1,
-  "chance": 0.05
-}
-```
-
-The Golden Apple must first be selected from the complete loot list and then pass its:
-
 ```text
-5%
+Player A opens an Eroded-generated chest
+→ generator runs
+→ loot is inserted into the physical chest
+
+Player B later opens the same chest for the first time
+→ generator runs again
+→ additional loot can be inserted into remaining empty slots
 ```
 
-acceptance roll.
+Both players see the same physical chest contents.
 
-This makes low-`chance` entries significantly rarer.
+If the chest is already full, later generation attempts can fail because there are no suitable empty random slots.
 
 ---
 
-# chance
+# Normal Failed Containers Are Different
 
-Valid range:
+A naturally generated container whose first global Eroded roll failed does **not** use the per-player generation behavior.
+
+It is permanently treated as:
 
 ```text
-0.0–1.0
+searched but not Eroded-generated
 ```
+
+and later players do not get another Eroded roll.
+
+---
+
+# Player-Placed Containers
+
+Normal chests and barrels placed by players are tracked separately.
+
+They are marked as:
+
+```text
+player placed
+```
+
+and are ignored by automatic Eroded loot generation.
+
+This prevents players from repeatedly crafting and placing containers to farm Eroded loot.
+
+Player-placed containers behave as normal player storage.
+
+---
+
+# Admin Eroded Loot Chest
+
+Operators can create a special pre-tagged chest item with:
+
+```mcfunction
+/eroded chest
+```
+
+Permission requirement:
+
+```text
+OP level 2
+```
+
+The command gives a normal Minecraft Chest item carrying Eroded custom data.
+
+When successfully placed, the position is recorded as:
+
+```text
+admin placed
+```
+
+---
+
+# Admin Chest Behavior
+
+Admin Eroded Loot Chests:
+
+- bypass the normal `erodedLootChance`
+- generate Eroded loot for each player's first open
+- use the same configured loot table
+- use the same generation-attempt logic
+- share one physical inventory between all players
+- remain protected against normal player breaking
+
+This makes them useful for:
+
+- custom structures
+- server events
+- exploration rewards
+- manually prepared adventure areas
+
+---
+
+# Container Protection
+
+The Loot system protects certain containers from being broken by normal players.
+
+OP level 2 bypasses this protection.
+
+---
+
+## Unsearched Natural Container
+
+Before any player has opened a natural chest/barrel:
+
+```text
+non-OP players cannot break it
+```
+
+This prevents a player from destroying the container before its first Eroded Loot decision occurs.
+
+Opening the container is still allowed.
+
+---
+
+## Natural Container After Failed Roll
+
+After the first player opens a natural container and its Eroded roll fails:
+
+- it is remembered as searched
+- it is no longer treated as an Eroded-generated container
+- the Loot system no longer protects it from breaking
+
+---
+
+## Eroded-Generated Container
+
+A natural container whose Eroded roll succeeded remains protected against normal non-OP breaking.
+
+This remains true even after players have opened or emptied it.
+
+---
+
+## Admin Container
+
+An admin-created Eroded Loot Chest is also protected against normal non-OP breaking.
+
+---
+
+# Protection Does Not Mean Locked
+
+Loot-container protection is primarily:
+
+```text
+block-break protection
+```
+
+It does not prevent players from opening and searching the container.
+
+This is different from a Death Chest, which has its own owner/access rules.
+
+See:
+
+[[Death System]]
+
+---
+
+# Double Chests
+
+Eroded World treats a valid double chest as one logical loot container.
+
+Both physical halves are normalized to one canonical persistent identity.
+
+This prevents:
+
+- rolling each half independently
+- generating separate per-player histories for each side
+- duplicating the first-open decision
+
+Opening either half therefore refers to the same Eroded Loot state.
+
+---
+
+# Breaking One Half of a Double Chest
+
+If one half of a double chest is removed, Eroded World preserves the shared loot history/status on the surviving half when possible.
+
+This includes information such as:
+
+- player-open history
+- player-placed status
+- admin status
+- Eroded-generated status
+
+The remaining physical chest therefore does not automatically become a brand-new unsearched world chest.
+
+---
+
+# Coordinate Reuse
+
+When a new player container is successfully placed at a position, old Loot metadata for that physical coordinate is cleared before the new placement is classified.
+
+This prevents a newly placed chest from accidentally inheriting the history of an old chest that previously existed at the same coordinates.
+
+---
+
+# Persistent Loot State
+
+Eroded Loot metadata is stored as Minecraft world saved data.
+
+The state remembers:
+
+- which players opened tracked generated/admin containers
+- player-placed containers
+- admin-placed containers
+- successfully Eroded-generated containers
+
+The state survives normal server restarts.
+
+---
+
+# Default Loot Pool
+
+The default table contains a mixture of ordinary survival supplies and rare utility items.
+
+Major categories include:
+
+### Food
 
 Examples:
 
-| Value | Acceptance chance |
-|---:|---:|
-| `1.0` | 100% |
-| `0.8` | 80% |
-| `0.5` | 50% |
-| `0.1` | 10% |
-| `0.01` | 1% |
-| `0.0` | Never accepted |
+- Bread
+- Cooked Beef
+- Cooked Porkchop
+- Cooked Chicken
+- Apple
+- Golden Apple
 
-Higher values make the entry more likely to survive its individual chance roll.
+### Light
 
-They do **not** make the entry more likely to be initially selected from the list.
+- Torch
+- Lantern
+
+### Basic Materials
+
+- Stick
+- String
+- Leather
+- Bone
+- Coal
+- Charcoal
+
+### Wood
+
+- Oak Planks
+- Spruce Planks
+- Birch Planks
+
+### Tools & Weapons
+
+- Wooden tools
+- Stone tools
+- Iron tools
+- Bow
+- Crossbow
+- Arrows
+
+### Armor
+
+- Leather armor
+- Iron armor
+
+### Valuables
+
+- Iron Ingot
+- Gold Ingot
+- Diamond
+- Emerald
+- Redstone
+- Lapis Lazuli
+- Quartz
+
+### Utility / Rare Items
+
+- Bucket
+- Flint and Steel
+- Fishing Rod
+- Shears
+- Enchanted Book
+- Name Tag
+- Saddle
+- Trial Key
 
 ---
 
-# maxStack
+# Default Eroded World Items
 
-Example:
+The default loot table also contains Eroded World content.
 
-```json
-"maxStack": 4
-```
+| Item | Maximum Stack Generated | Entry Chance |
+|---|---:|---:|
+| Territory Module | `1` | `5%` |
+| Territory Anchor | `1` | `9%` |
+| Energy Drink | `1` | `50%` |
+| Energy Stabilizer | `1` | `10%` |
+| Warding Lamp | `1` | `1%` |
+| Eroded Torch | `1` | `30%` |
 
-When the entry succeeds, the generated amount is randomly selected between:
+Remember:
 
 ```text
-1 and maxStack
+Entry Chance is rolled only after that entry was randomly selected.
 ```
 
-inclusive.
+The table above therefore does not represent the direct probability of finding that item in every chest.
 
-The final amount is also clamped to the item's normal Minecraft maximum stack size.
+---
 
-For example:
+# Quantity Generation
+
+For a successful entry, generated amount is:
+
+```text
+random integer from 1 to maxStack
+```
+
+and then limited by the item's normal Minecraft maximum stack size.
+
+Example:
 
 ```json
 {
@@ -250,140 +521,32 @@ can generate:
 1–32 Torches
 ```
 
-after the entry has been selected and its chance roll succeeds.
+after that loot entry is selected and its chance succeeds.
 
-`maxStack` must be at least:
+---
+
+# Item Quality in Loot
+
+Damageable non-block items that support Eroded Quality are currently generated as:
 
 ```text
-1
+Poor Quality
 ```
 
----
-
-# Default Loot Categories
-
-The default configuration contains a broad survival-oriented loot pool.
-
-| Category | Examples |
-|---|---|
-| Food | Bread, cooked meat, Apple, Golden Apple |
-| Light | Torch, Lantern, Eroded Torch, Warding Lamp |
-| Basic materials | Stick, String, Leather, Bone, Coal, Charcoal |
-| Wood | Oak, Spruce and Birch Planks |
-| Tools | Wooden, Stone and Iron tools |
-| Ranged equipment | Bow, Crossbow, Arrows |
-| Armor | Leather and Iron armor |
-| Valuables | Iron, Gold, Diamond, Emerald |
-| Redstone / enchanting | Redstone, Lapis Lazuli, Quartz |
-| Utility | Bucket, Flint and Steel, Fishing Rod, Shears |
-| Rare items | Enchanted Book, Name Tag, Saddle, Trial Key |
-| Eroded items | Territory Module, Territory Anchor, Energy Drink, Energy Stabilizer, Warding Lamp, Eroded Torch |
-
----
-
-# Default Eroded Items
-
-| Item | Max stack | Chance |
-|---|---:|---:|
-| `eroded:territory_module` | `1` | `0.05` |
-| `eroded:territory_anchor` | `1` | `0.09` |
-| `eroded:energy_drink` | `1` | `0.5` |
-| `eroded:adrenaline_shot` | `1` | `0.1` |
-| `eroded:eroded_lamp` | `1` | `0.01` |
-| `eroded:eroded_torch` | `1` | `0.3` |
-
-> [!NOTE]
-> `eroded:adrenaline_shot` is the internal ID of the player-facing **Energy Stabilizer**.
-
----
-
-# Default Entry Examples
-
-## Bread
-
-```json
-{
-  "item": "minecraft:bread",
-  "maxStack": 4,
-  "chance": 0.6
-}
-```
-
-## Torches
-
-```json
-{
-  "item": "minecraft:torch",
-  "maxStack": 32,
-  "chance": 0.8
-}
-```
-
-## Diamond
-
-```json
-{
-  "item": "minecraft:diamond",
-  "maxStack": 1,
-  "chance": 0.05
-}
-```
-
-## Energy Drink
-
-```json
-{
-  "item": "eroded:energy_drink",
-  "maxStack": 1,
-  "chance": 0.5
-}
-```
-
-## Warding Lamp
-
-```json
-{
-  "item": "eroded:eroded_lamp",
-  "maxStack": 1,
-  "chance": 0.01
-}
-```
-
----
-
-# Quality Behavior
-
-Each `LootEntry` currently contains:
-
-```json
-"quality": false
-```
-
-However, the current loot generator does **not** read this setting.
-
-Instead, whenever a generated item supports Eroded Crafting Quality, the generator currently applies:
-
-```text
-Poor
-```
-
-quality automatically.
-
-Quality is currently applicable to damageable non-block items, such as many:
+Examples can include generated:
 
 - tools
 - weapons
-- armor pieces
-- other damageable equipment
+- armor
+- other supported damageable equipment
 
-Block items do not receive loot Quality through this check.
+Their damage is then reset to:
 
-> [!WARNING]
-> `loot[].quality` currently has no effect in this build.
->
-> Changing it between `true` and `false` does not change generated loot Quality.
+```text
+0
+```
 
-This is a current implementation limitation and may be changed in a future version.
+so generated equipment starts fully repaired for its resulting maximum durability.
 
 See:
 
@@ -391,74 +554,153 @@ See:
 
 ---
 
-# Supported Containers
+## `quality` Loot-Entry Field
 
-The Eroded Loot open-handler currently supports:
+The loot config structure currently contains a field:
 
-- Chests
-- Double Chests
-- Barrels
-
-Double Chests are treated as one logical container for Eroded Loot tracking.
-
----
-
-# Player-Placed Containers
-
-Normal chests and barrels placed by players are marked as player-placed.
-
-They do **not** receive random Eroded Loot when opened.
-
-This prevents players from repeatedly crafting and placing empty chests to generate free loot.
-
----
-
-# Normal World Containers
-
-A supported chest or barrel that is not marked as player-placed can be evaluated on its first opening.
-
-The container receives one global:
-
-```text
-erodedLootChance
+```json
+"quality": false
 ```
 
-roll.
+for each entry type.
 
-If the roll succeeds, it becomes an Eroded-generated container.
+However, the current generator does not read this field.
 
-If the roll fails, later players do not receive another initial Eroded-generation roll for that same container.
-
----
-
-# Eroded-Generated Containers
-
-Once a container has successfully become Eroded-generated, that state is stored persistently.
-
-For a generated container, each player can trigger the Eroded loot generator once.
-
-The same player reopening that container does not trigger another generation.
-
-Because the physical inventory is shared, newly generated loot is added only into currently empty random slots.
-
----
-
-# Admin Eroded Loot Chests
-
-Administrators can obtain a special Eroded Loot Chest with:
+Applicable generated equipment receives:
 
 ```text
+Poor
+```
+
+regardless of that entry setting.
+
+This is a current implementation limitation.
+
+---
+
+# Mutated Mob Drops
+
+Eroded World also has a separate loot mechanic for hostile mobs carrying the:
+
+```text
+eroded_mutated
+```
+
+tag.
+
+This is **not** controlled by `loot.json`.
+
+After a mutated hostile mob dies, the current code performs three independent rolls:
+
+| Drop | Chance |
+|---|---:|
+| Rotten Flesh | `75%` |
+| Amethyst Shard | `25%` |
+| Echo Shard | `10%` |
+
+Because the rolls are independent, one mob can drop:
+
+- none of these extra items
+- one item
+- multiple extra items
+
+These drops are added on top of normal mob loot behavior.
+
+---
+
+# Disabling the Loot Generator
+
+The main Loot config contains:
+
+```json
+"enabled": true
+```
+
+When disabled, Eroded loot generation itself stops.
+
+However, there is an important current-build implementation issue:
+
+> The container break-protection handler does not currently check `loot.enabled`.
+
+As a result, disabling the Loot generator can still leave natural unsearched containers protected from normal non-OP breaking.
+
+Because opening them while Loot is disabled does not record the normal first-open state, they can remain protected until the Loot system is enabled again or the implementation is corrected.
+
+This is a code-level limitation of the currently audited build.
+
+---
+
+# What the Loot System Does Not Affect
+
+The container system does not currently process:
+
+- Ender Chests
+- Shulker Boxes
+- player inventories
+- furnaces
+- hoppers
+- arbitrary modded containers
+
+The automatic handler is specifically built around:
+
+```text
+ChestBlock / ChestBlockEntity
+BarrelBlock / BarrelBlockEntity
+```
+
+Other mods can still place their own loot into normal supported Minecraft chests/barrels independently.
+
+---
+
+# Practical Exploration Flow
+
+For a normal naturally found chest:
+
+```text
+1. Find chest
+2. Chest cannot be broken before first search by a normal player
+3. Open chest
+4. Eroded World performs its one global 50% roll
+```
+
+If the roll fails:
+
+```text
+No Eroded generation
+No future reroll
+Chest becomes normal from the Loot system's point of view
+```
+
+If the roll succeeds:
+
+```text
+Eroded generation runs
+Chest becomes Eroded-generated
+Each new player's first open can run generation again
+Shared inventory remains protected from normal breaking
+```
+
+---
+
+# Administration
+
+Create an admin Eroded Loot Chest:
+
+```mcfunction
 /eroded chest
 ```
 
-When this marked chest is placed, it is tracked as an Admin Eroded Loot container.
+Reload Loot configuration:
 
-Admin Eroded Loot containers:
+```mcfunction
+/eroded reload
+```
 
-- bypass the normal `erodedLootChance`
-- run the Eroded loot generator for each player on their first opening
-- remember which players have already triggered loot
-- use the same `loot` list and `maxItemsPerChest` settings
+Both require:
+
+```text
+OP level 2
+```
 
 See:
 
@@ -466,141 +708,33 @@ See:
 
 ---
 
-# Persistent Tracking
+# Configuration
 
-Eroded World stores loot-container metadata in world saved data.
-
-The system remembers information such as:
-
-- player-placed containers
-- Admin Eroded Loot containers
-- Eroded-generated containers
-- players who have already opened a tracked container
-
-This state survives normal server restarts.
-
-Container metadata is also normalized for Double Chests so both halves are treated consistently.
-
----
-
-# Automatically Added Eroded Entries
-
-During configuration loading and migration, Eroded World checks for several required default mod entries.
-
-If missing, it can automatically append:
+Loot settings are stored in:
 
 ```text
-eroded:territory_module
-eroded:territory_anchor
-eroded:energy_drink
-eroded:adrenaline_shot
-eroded:eroded_lamp
-eroded:eroded_torch
+config/ErodedWorld/loot.json
 ```
 
-Existing entries are preserved.
-
-If an item with the same ID is already present, its administrator-defined values are not replaced by the defaults.
-
-This allows older `loot.json` files to gain newly introduced Eroded items without resetting the rest of the custom loot configuration.
-
----
-
-# Validation
-
-The configuration validates important values before activation.
-
-Current validation includes:
-
-```text
-maxItemsPerChest: 0–54
-erodedLootChance: 0.0–1.0
-loot[].maxStack: minimum 1
-loot[].chance: 0.0–1.0
-loot[].item: must not be empty
-```
-
-Invalid configuration values are rejected by the Eroded World configuration system rather than silently being activated.
-
-See:
-
-[[Configuration Guide]]
-
----
-
-# Tuning Examples
-
-## Make Eroded containers rarer
-
-Decrease:
+Main settings include:
 
 ```json
-"erodedLootChance": 0.25
+"enabled": true,
+"maxItemsPerChest": 5,
+"erodedLootChance": 0.5
 ```
 
-This reduces how often normal world containers become Eroded-generated.
+The entire item pool can be edited by server administrators.
 
----
+For exact entry syntax, validation and defaults, see:
 
-## Reduce the amount of extra loot
-
-Decrease:
-
-```json
-"maxItemsPerChest": 3
-```
-
-Remember that this controls generation attempts, not guaranteed stacks.
-
----
-
-## Make one item rarer
-
-Decrease its individual chance:
-
-```json
-{
-  "item": "eroded:energy_drink",
-  "maxStack": 1,
-  "chance": 0.2
-}
-```
-
----
-
-## Disable an entry without deleting it
-
-Set:
-
-```json
-"chance": 0.0
-```
-
-The entry can still be selected internally, but its acceptance roll will always fail.
-
-For maximum generator efficiency, completely removing unused entries from the list is preferable.
-
----
-
-## Add a custom item
-
-Example:
-
-```json
-{
-  "item": "minecraft:obsidian",
-  "maxStack": 3,
-  "chance": 0.15,
-  "quality": false
-}
-```
-
-Use a valid registered Minecraft or mod item ID.
+[[Loot System Config]]
 
 ---
 
 # Related Pages
 
+- [[Loot System Config]]
 - [[Special Items & Blocks]]
 - [[Crafting & Quality]]
 - [[Commands]]
