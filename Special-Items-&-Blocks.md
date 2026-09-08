@@ -1,5 +1,3 @@
-# Special Items & Blocks
-
 Eroded World adds several custom items and blocks tied directly to its survival systems.
 
 These items are used for:
