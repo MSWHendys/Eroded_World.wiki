@@ -1,5 +1,3 @@
-# Server & Modpack Information
-
 Eroded World is a Minecraft Fabric survival overhaul developed by MCStoryWorld. It can be used in a compatible Fabric installation and on multiplayer servers. **The requirements for Eroded World itself are separate from the requirements of any server-specific modpack.**
 
 ## Eroded World Requirements
