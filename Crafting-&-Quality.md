@@ -1,107 +1,163 @@
-Crafting in **Eroded World** is more than a vanilla recipe check.
+# Crafting & Quality
 
-Supported crafting actions can:
-
-- consume Energy
-- increase Crafting Growth (CG)
-- apply item Quality
-- use the Quality of input items
-- require Vanilla XP Level 10 for selected special recipes
-
-The system is server-authoritative. Energy cost, CG gain and final Quality are resolved by the server when the crafted result is taken.
-
----
+Crafting in **Eroded World** is more than a vanilla recipe check. Depending on the action and configuration, crafting and workstation operations can consume Energy, grant experience, apply equipment Quality, and react to the Quality of input items.
 
 > [!IMPORTANT]
-> **Version 1.1.1 update — Material Mastery**
+> **Eroded World 1.1.1 — verified crafting mechanics**
 >
-> Eroded World 1.1.1 introduced independent material-based experience progression for wood, leather, stone, iron, gold, diamond, and netherite. Players develop skills by crafting equipment of the corresponding material. Expected item quality can be previewed, and supported upgrades preserve item quality.
+> **Crafting Growth (CG)** and **Material Mastery** are **two separate, active progression systems**. Woodworking and Smelting CG still increase through crafting and affect Energy gained from food. **Material Mastery**, rather than the sum of those CG skills, determines crafted equipment Quality.
 >
-> The detailed **Woodworking / Smelting CG formulas and numeric examples below were documented for an earlier implementation**. They are retained as historical technical reference and may not accurately represent the current 1.1.1 calculation. Verify current formulas against the appropriate 1.1.1 source branch before using them for configuration or balancing.
->
-> [Current Eroded World overview](https://mcstoryworld.cz/eroded-world/) · [Modrinth description](https://modrinth.com/mod/eroded-world) · [Source branches](https://github.com/MSWHendys/Eroded_World/branches)
+> The information below reflects the default settings found in the **1.1.1 JAR builds for Minecraft 1.21.6–1.21.11 and 26.1–26.4-snapshot-3**. Server configuration may change these values. Static JAR inspection does not replace in-game testing.
+
+**Quick links:** [Official website](https://mcstoryworld.cz/eroded-world/) · [Complete guide](https://mcstoryworld.cz/instructions/) · [Modrinth](https://modrinth.com/mod/eroded-world) · [Source branches](https://github.com/MSWHendys/Eroded_World/branches)
 
 ---
 
-# Crafting Growth (CG) – Legacy Reference
+## 1. Two Progression Systems
 
-> **Historical documentation**
->
-> Earlier Eroded World releases documented two
-> Crafting Growth skills: Woodworking and Smelting.
->
-> Version 1.1.1 introduced Material Mastery with
-> separate progression for equipment materials.
->
-> The formulas and numerical examples below describe
-> the earlier CG implementation. They are preserved
-> for reference and should not be treated as current
-> 1.1.1 mechanics without source-code verification.
+| System | Tracks | Primary role in 1.1.1 |
+|---|---|---|
+| **Crafting Growth (CG)** | Woodworking and Smelting | Crafting progression; contributes to the Energy restored by food |
+| **Material Mastery** | Wood, Leather, Stone, Gold, Iron, Diamond, Netherite and Other | Determines the Quality of applicable crafted equipment |
+
+Both systems are stored as player progression and can reach **100 points per category** by default. Mastery in one material does not automatically raise mastery in another.
+
+**Important:** Old Quality examples that add `Woodworking CG + Smelting CG` and use thresholds of **40 / 120** do **not** describe the current equipment Quality calculation.
 
 ---
 
-## Which Skill Gains CG?
+## 2. Crafting Growth (CG)
 
-The output item determines which skill receives the crafting progress.
+The original **Woodworking** and **Smelting** skills remain active in version 1.1.1. The output item determines which CG category receives progress.
 
-### Smelting
+### Which Skill Gains CG?
 
-Items associated with materials such as:
+**Smelting** usually applies to outputs associated with materials such as:
 
 - Iron
 - Gold
 - Copper
 - Netherite
 
-normally grant **Smelting CG**.
+Special Eroded World recipes such as **Energy Drink** and **Energy Stabilizer** also grant Smelting CG.
 
-Special Eroded World items:
+**Woodworking** usually applies to wood-related outputs, including item IDs containing names such as:
 
-- Energy Drink
-- Energy Stabilizer
+- `wood`, `oak`, `spruce`, `birch`
+- `jungle`, `acacia`, `dark_oak`, `bamboo`
 
-also grant Smelting CG.
+The **Warding Lamp** also grants Woodworking CG. When an output does not match the Smelting selection rules, the CG resolver can fall back to Woodworking.
 
-### Woodworking
+These are examples of the classification rules, not a complete registry of every supported item.
 
-Wood-related outputs normally grant **Woodworking CG**.
+### CG Gain
 
-Examples include item IDs containing:
+Default base values:
 
-- wood
-- oak
-- spruce
-- birch
-- jungle
-- acacia
-- dark_oak
-- bamboo
+| Crafted output | Base CG |
+|---|---:|
+| Damageable equipment | `0.6` |
+| Other items | `0.1` |
 
-The Warding Lamp also grants Woodworking CG.
+The recipe difficulty multiplier is applied to this base gain:
 
-### Fallback
+| Difficulty | CG multiplier |
+|---|---:|
+| Simple | `0.75×` |
+| Normal | `1.00×` |
+| Complex | `1.25×` |
 
-If the output does not match one of the Smelting rules, it currently falls back to:
+As CG rises, additional progress slows:
 
 ```text
-Woodworking
+CG gained = Base CG
+          × Recipe difficulty multiplier
+          × max(0.05, 1 - Current CG / 120)
 ```
 
-This means Woodworking is the default CG category for otherwise unclassified crafting results.
+CG is capped at **100** for each skill by default.
+
+For example, a **Normal** damageable item crafted with **0 CG** grants approximately:
+
+```text
+0.6 × 1.00 × 1.00 = 0.6 CG
+```
+
+### Food Energy Bonus
+
+Both CG skills still have a gameplay effect: they increase the Energy restored from food.
+
+```text
+Food Energy multiplier =
+    1 + ((Woodworking CG + Smelting CG) / 2) / 400
+```
+
+| Woodworking | Smelting | Food Energy multiplier |
+|---:|---:|---:|
+| `0` | `0` | `1.00×` |
+| `50` | `50` | `1.125×` |
+| `100` | `100` | `1.25×` |
+
+At the maximum of both CG skills, the calculated bonus is **25%** before any applicable rounding or other modifiers.
+
+> [!NOTE]
+> CG is not removed or historical. Only its **former role as the basis of equipment Quality** has been replaced by Material Mastery.
 
 ---
 
-# Recipe Difficulty
+## 3. Material Mastery
 
-Crafted outputs are divided into three difficulty levels:
+**Material Mastery** is independent progression for equipment materials. It is used when determining the Quality of supported crafted items.
 
-- **Simple**
-- **Normal**
-- **Complex**
+### Material Categories
 
-The difficulty is determined by Eroded World item tags.
+| Material | Default mastery gain multiplier |
+|---|---:|
+| Wood | `4.00×` |
+| Leather | `3.50×` |
+| Stone | `3.00×` |
+| Gold | `2.75×` |
+| Iron | `2.25×` |
+| Diamond | `1.75×` |
+| Netherite | `1.25×` |
+| Other | `1.00×` |
 
-Current tags:
+Equipment is assigned to a material category using the mod's material resolver, which includes item-ID checks and special cases. **Other** is the fallback category. This is not a universal material registry for every third-party mod.
+
+### Gaining Material Mastery
+
+Mastery increases when the player crafts supported **damageable equipment**. Ordinary blocks and non-damageable materials do not automatically receive equipment Quality or equipment Mastery progression.
+
+The default gain follows:
+
+```text
+Mastery gained = Base damageable CG (0.6)
+               × Recipe difficulty multiplier
+               × Material gain multiplier
+               × max(0.05, 1 - Current Mastery / (Max Mastery × 1.2))
+```
+
+Default `Max Mastery = 100`.
+
+**Example: Iron equipment**
+
+A Normal iron tool crafted at Iron Mastery `0` gains approximately:
+
+```text
+0.6 × 1.00 × 2.25 × 1.00 = 1.35 Iron Mastery
+```
+
+The progression slows as Iron Mastery increases. Progress in Iron does not raise Diamond or Netherite Mastery.
+
+### Crafting Preview and Result
+
+The mod contains a crafting preview system that can estimate the expected Quality of an eligible result. In normal crafting, Material Mastery is awarded **before final Quality is applied**, so the experience from the current craft can contribute to that item's final Quality. The preview accounts for the predicted progression.
+
+---
+
+## 4. Recipe Difficulty
+
+Eroded World categorizes recipes using **output item tags**, rather than simply counting recipe ingredients:
 
 ```text
 #eroded:simple
@@ -109,430 +165,133 @@ Current tags:
 #eroded:complex
 ```
 
-If an item is not explicitly included in the Simple or Normal tags, the current resolver treats it as:
+| Difficulty | Typical examples | CG / Mastery multiplier | Energy multiplier |
+|---|---|---:|---:|
+| Simple | Planks, sticks, torches and selected basic materials | `0.75×` | `0.80×` |
+| Normal | Tools, weapons, armor and selected meals | `1.00×` | `1.00×` |
+| Complex | Anvils, advanced workstations, beacons and selected advanced items | `1.25×` | `1.30×` |
 
-```text
-Complex
-```
+When a supported item is not classified as Simple or Normal, the resolver can use **Complex** as the fallback difficulty.
 
----
-
-## Simple Recipes
-
-Examples include:
-
-- planks
-- logs
-- wool
-- sand-related items
-- dirt-related items
-- stone bricks
-- sticks
-- torches
-- selected supported modded items
-
-Default CG multiplier:
-
-```text
-0.75×
-```
-
-Default Energy multiplier:
-
-```text
-0.80×
-```
+The mod includes optional tag entries for selected third-party mod items. Those entries do not require the corresponding mods to be installed.
 
 ---
 
-## Normal Recipes
+## 5. Equipment Quality
 
-Examples include:
+Eroded World applies Quality to eligible **damageable, non-block equipment**, such as tools, weapons and armor. Quality is stored on the item and displayed in its localized tooltip.
 
-- pickaxes
-- axes
-- shovels
-- hoes
-- swords
-- armor
-- selected tools
-- selected meals
-- selected supported modded items
-
-Default CG multiplier:
-
-```text
-1.00×
-```
-
-Default Energy multiplier:
-
-```text
-1.00×
-```
-
----
-
-## Complex Recipes
-
-Examples include:
-
-- Anvil
-- Smithing Table
-- Enchanting Table
-- Beacon
-- Ender Chest
-- Netherite Ingot
-- selected feast-type and advanced modded items
-
-Items not explicitly classified as Simple or Normal also currently fall into this category.
-
-Default CG multiplier:
-
-```text
-1.25×
-```
-
-Default Energy multiplier:
-
-```text
-1.30×
-```
-
----
-
-# CG Gain
-
-Base CG depends on whether the crafted output is damageable.
-
-Default base values:
-
-| Output type | Base CG |
-|---|---:|
-| Damageable item | `0.6` |
-| Generic item | `0.1` |
-
-This base value is multiplied by recipe difficulty.
-
-At 0 CG, the default theoretical gain is therefore:
-
-| Output | Simple | Normal | Complex |
-|---|---:|---:|---:|
-| Damageable | `0.45` | `0.60` | `0.75` |
-| Generic | `0.075` | `0.10` | `0.125` |
-
----
-
-## Diminishing CG Progress
-
-CG gain becomes slower as the relevant skill increases.
-
-The current progression approximately follows:
-
-```text
-Gain multiplier = 1 - (Current CG / 120)
-```
-
-with a minimum multiplier of:
-
-```text
-0.05
-```
-
-The final skill value is capped at:
-
-```text
-100
-```
-
-This makes early CG progression faster and high-level progression intentionally slower.
-
----
-
-# Item Quality
-
-Supported crafted equipment can receive one of three Quality levels:
+The three Quality tiers are:
 
 - **Poor**
 - **Standard**
 - **Excellent**
 
-Quality is stored directly on the item and displayed in its lore / tooltip.
-
----
-
-# Which Items Can Receive Quality?
-
-Quality is applied only to items that are:
-
-- damageable
-- not Block Items
-
-Typical examples include:
-
-- tools
-- weapons
-- armor
-- other durability-based equipment
-
-Normal blocks, materials and food do not receive Eroded Crafting Quality simply because they were crafted.
-
----
-
-# How Quality Is Calculated
-
-The current Quality calculation uses:
-
-1. **Woodworking CG**
-2. **Smelting CG**
-3. **average Quality of Quality-bearing input items**
-
-The base skill score is:
+### Current Quality Formula (1.1.1)
 
 ```text
-Woodworking CG + Smelting CG
+Effective Quality Score =
+    Mastery of the output item's material
+    + (Average Input Quality - 1.0) × Input Quality Influence
 ```
 
-This is a **sum**, not an average.
+The default **Input Quality Influence** is `15`.
 
-Because both skills can reach 100, the total skill score can reach:
+**Woodworking and Smelting CG are not added to this score.**
 
-```text
-200
-```
+### Input Quality
 
-Default Quality thresholds:
+Only ingredients that already carry Eroded World Quality are included in the input-Quality average.
 
-```text
-Poor → Standard: 40
-Standard → Excellent: 120
-```
-
----
-
-# Input Quality
-
-Only input items that already carry Eroded Quality are included in the input-Quality average.
-
-Numeric values are:
-
-| Input Quality | Value |
+| Input Quality | Numeric value |
 |---|---:|
 | Poor | `0` |
 | Standard | `1` |
 | Excellent | `2` |
 
-If none of the crafting ingredients carry Quality, the input average defaults to:
+If none of the ingredients has Quality, the average is **1.0 (neutral)**.
 
-```text
-1.0
-```
+| Input Quality average | Score adjustment (default influence `15`) |
+|---|---:|
+| `0.0` (Poor) | `−15` |
+| `1.0` (Standard / neutral) | `0` |
+| `2.0` (Excellent) | `+15` |
 
-which represents Standard and applies no bonus or penalty.
-
----
-
-## Quality Formula
-
-The current effective score is:
-
-```text
-Effective Score =
-Woodworking CG
-+ Smelting CG
-+ (Average Input Quality - 1.0) × Input Quality Influence
-```
-
-Default input influence:
-
-```text
-15
-```
-
-So, for example:
-
-### All Standard / no Quality inputs
-
-```text
-Average Input Quality = 1.0
-Quality modifier = 0
-```
-
-### Poor inputs
-
-```text
-Average Input Quality = 0.0
-Quality modifier = -15
-```
-
-### Excellent inputs
-
-```text
-Average Input Quality = 2.0
-Quality modifier = +15
-```
-
-Input Quality therefore helps or hurts the final result, but player CG remains the main progression system.
-
----
-
-# Default Quality Thresholds
-
-After calculating the effective score:
+### Current Quality Thresholds
 
 | Effective score | Result |
 |---|---|
-| Below `40` | Poor |
-| `40–119.999...` | Standard |
-| `120+` | Excellent |
+| Below `20` | **Poor** |
+| `20` to below `60` | **Standard** |
+| `60` or higher | **Excellent** |
 
----
+These are configurable defaults, not universal fixed values.
 
-# Poor Inputs Can Block Excellent Quality
+### Poor Inputs Can Block Excellent
 
-There is an additional safety rule.
+The default setting `poorInputBlockExcellentBelow = 0.5` prevents an **Excellent** result when the average of Quality-bearing inputs is **below 0.5**, even if the effective Quality score otherwise reaches the Excellent threshold.
 
-Default:
+In this situation, the maximum result is **Standard**.
 
-```text
-poorInputBlockExcellentBelow = 0.5
-```
+### Quality Examples
 
-If the average Quality of Quality-bearing inputs is below:
+**Example A — Iron Mastery 45, neutral inputs**
 
 ```text
-0.5
+Effective Score = 45 + (1.0 - 1.0) × 15
+                = 45
+Result          = Standard
 ```
 
-the result cannot become Excellent even if the effective score reaches the Excellent threshold.
-
-Instead, it is capped at:
+**Example B — Iron Mastery 50, Excellent inputs**
 
 ```text
-Standard
+Effective Score = 50 + (2.0 - 1.0) × 15
+                = 65
+Result          = Excellent
 ```
 
-This prevents extremely poor source equipment from being transformed directly into Excellent equipment through high CG alone.
-
----
-
-# Quality Example
-
-Suppose a player has:
+**Example C — Iron Mastery 65, Poor inputs**
 
 ```text
-Woodworking CG = 45
-Smelting CG = 55
+Effective Score = 65 + (0.0 - 1.0) × 15
+                = 50
+Result          = Standard
 ```
 
-Skill score:
+Even if the effective score were `60` or higher, the Poor-input safeguard could still prevent Excellent when the average is below `0.5`.
 
-```text
-45 + 55 = 100
-```
+> [!NOTE]
+> These examples use an assumed **current Mastery value** to demonstrate the Quality formula. On an actual craft, the newly earned Mastery may also contribute to the result.
 
-If the inputs have no Quality or average Standard Quality:
+### Durability Effects
 
-```text
-Effective Score = 100
-```
+By default, Quality changes **maximum durability**, not the item's basic attack damage, armor points or mining damage.
 
-Result:
-
-```text
-Standard
-```
-
-If the Quality-bearing inputs average Excellent:
-
-```text
-100 + (2 - 1) × 15
-= 115
-```
-
-The result is still:
-
-```text
-Standard
-```
-
-If the player instead has:
-
-```text
-Woodworking CG = 60
-Smelting CG = 50
-```
-
-and Excellent inputs:
-
-```text
-60 + 50 + 15 = 125
-```
-
-the result becomes:
-
-```text
-Excellent
-```
-
----
-
-# Quality Effects
-
-Quality currently changes **maximum durability**.
-
-It does not automatically change:
-
-- attack damage
-- mining damage
-- armor points
-
-Default durability multipliers:
-
-| Quality | Maximum durability |
+| Quality | Maximum durability multiplier |
 |---|---:|
-| Poor | `65%` |
-| Standard | `100%` |
-| Excellent | `140%` |
+| Poor | `0.65×` (65%) |
+| Standard | `1.00×` (100%) |
+| Excellent | `1.40×` (140%) |
 
-Example using an item with vanilla maximum durability of 100:
-
-| Quality | Resulting durability |
-|---|---:|
-| Poor | `65` |
-| Standard | `100` |
-| Excellent | `140` |
-
-When Quality is applied to an already damaged item, Eroded World preserves approximately the same damage percentage while changing the maximum durability.
+For equipment with a base maximum durability of `100`, the corresponding values are approximately `65`, `100` and `140`. When Quality is applied to an already damaged item, the mod attempts to preserve approximately the same damage percentage while adjusting maximum durability.
 
 ---
 
-# Crafting Energy Cost
+## 6. Crafting Energy Cost
 
-Crafting can consume Energy.
+Crafting may consume Energy. The normal crafting cost depends on:
 
-The Energy cost is determined from:
+1. The **highest material-tier cost** among the recipe inputs.
+2. The **recipe difficulty multiplier**.
+3. The **predicted output Quality multiplier**.
+4. The configured **minimum craft cost**.
 
-1. the most expensive material tier among the recipe inputs
-2. recipe difficulty
-3. predicted output Quality
-4. configured minimum craft cost
+The input material costs are **not summed**. The highest detected tier provides the base.
 
-The default minimum cost is:
+### Material Costs
 
-```text
-1 Energy
-```
-
----
-
-# Material Tier Cost
-
-The current resolver looks at all crafting inputs and uses the **highest material-tier cost** found.
-
-Default base costs:
-
-| Material tier | Cost |
+| Material tier | Base Energy cost |
 |---|---:|
 | Minor / other | `0` |
 | Wood | `1` |
@@ -541,35 +300,9 @@ Default base costs:
 | Diamond | `4` |
 | Netherite | `5` |
 
-For example, a recipe containing both wood and iron uses the Iron base cost:
+For example, a recipe using both wood and iron takes **Iron (`3`)** as its highest material-tier base cost.
 
-```text
-3
-```
-
-The costs are not added together for every ingredient.
-
-The highest detected tier is used as the base.
-
----
-
-# Difficulty Energy Multiplier
-
-Default multipliers:
-
-| Difficulty | Multiplier |
-|---|---:|
-| Simple | `0.80×` |
-| Normal | `1.00×` |
-| Complex | `1.30×` |
-
----
-
-# Predicted Quality Energy Multiplier
-
-Crafting cost is also modified by the predicted item Quality.
-
-Default:
+### Predicted Quality Multipliers
 
 | Predicted Quality | Energy multiplier |
 |---|---:|
@@ -577,249 +310,176 @@ Default:
 | Standard | `1.00×` |
 | Excellent | `0.90×` |
 
-This means better crafting skill can slightly reduce the Energy cost of a high-quality result, while Poor work is slightly more demanding.
-
----
-
-# Crafting Energy Formula
-
-The normal crafting cost is approximately:
+### Approximate Crafting Cost
 
 ```text
-Highest Input Material Cost
-× Difficulty Multiplier
-× Predicted Quality Multiplier
+Crafting Energy Cost ≈
+    Highest Input Material Cost
+    × Recipe Difficulty Energy Multiplier
+    × Predicted Quality Energy Multiplier
 ```
 
-The result is rounded and cannot fall below:
+The result is rounded by the implementation and cannot fall below `minimumCraftCost` (default **1 Energy**).
+
+**Example — Normal iron recipe, predicted Standard**
 
 ```text
-minimumCraftCost
-```
-
-which is `1` by default.
-
----
-
-## Example
-
-Suppose a Normal recipe contains Iron as its highest material tier and is predicted to produce Standard Quality.
-
-```text
-Iron base cost = 3
-Normal multiplier = 1.00
-Standard Quality multiplier = 1.00
-
 3 × 1.00 × 1.00 = 3 Energy
 ```
 
-A Complex version predicted as Poor would use approximately:
+**Example — Complex iron recipe, predicted Poor**
 
 ```text
-3 × 1.30 × 1.10
-= 4.29
-≈ 4 Energy
+3 × 1.30 × 1.10 = 4.29
+Rounded ≈ 4 Energy
 ```
 
-subject to Minecraft/Java rounding used by the mod.
+The exact final amount depends on the implementation's rounding and the active server configuration.
+
+### Not Enough Energy
+
+If Energy-based work blocking is enabled, the player may be prevented from taking the result when insufficient Energy is available. The Energy configuration includes `blockWorkAtZero`, enabled by default.
+
+See [[Energy & Stamina]] and [[Energy & Stamina Config]].
+
+### Order of a Normal Craft
+
+The usual server-authoritative sequence is approximately:
+
+1. Check special recipe requirements (where applicable).
+2. Calculate and validate Energy cost using predicted Quality.
+3. Consume the applicable Energy.
+4. Grant and synchronize crafting progression, including CG and applicable Material Mastery.
+5. Calculate and apply final equipment Quality.
+
+This is why the predicted cost can use the pre-craft progression state while the final Quality can benefit from the progression earned during the craft.
 
 ---
 
-# Not Enough Energy
+## 7. Special Recipes: Vanilla XP Level 10
 
-If the Energy system is enabled and the player cannot afford the calculated craft cost, crafting can be blocked.
+These Eroded World recipes require the player to have at least **Vanilla XP Level 10** when taking the crafting result:
 
-With the default Energy configuration:
+- **Energy Drink**
+- **Energy Stabilizer**
+- **Warding Lamp**
 
-```text
-blockWorkAtZero = true
-```
+The requirement checks the player's level; **it does not consume ten XP levels**.
 
-the result cannot be taken when the required Energy is unavailable.
-
-The player receives a warning that there is not enough Energy to craft.
-
-See:
-
-[[Energy & Stamina]]
+See [[Special Items & Blocks]].
 
 ---
 
-# Quality Is Applied After CG Gain
+## 8. Anvil: Repair and Quality Degradation
 
-During a normal crafting operation, the current sequence is approximately:
+The Anvil has its own Energy and equipment-Quality behavior.
 
-1. check Vanilla XP requirement
-2. calculate Energy cost
-3. check and consume Energy
-4. grant CG
-5. save and synchronize CG
-6. calculate final Quality
-7. apply Quality to the result
+### Durability Repairs
 
-This means the CG gained from the current craft can contribute to the final Quality of that same crafted item.
+For eligible durability repairs:
 
-The Energy cost is calculated earlier using the predicted Quality based on the skill state before that CG gain.
-
----
-
-# Vanilla XP Level 10 Recipes
-
-Three current Eroded World recipes require:
-
-```text
-Vanilla XP Level 10
-```
-
-They are:
-
-- Energy Drink
-- Energy Stabilizer
-- Warding Lamp
-
-The requirement is checked when the player attempts to take the crafting result.
-
-The levels are **not consumed**.
-
-Having Level 10 is only a requirement.
-
-See:
-
-[[Special Items & Blocks]]
-
----
-
-# Anvil Behavior
-
-The Anvil is integrated with both Energy and Quality.
-
-The current system affects Quality-bearing items in several ways.
-
----
-
-## Poor Items
-
-A **Poor** Quality item cannot currently be processed through the Anvil.
-
-The output slot is blocked.
-
-This is stronger than merely receiving a weaker repair.
-
-For practical gameplay:
-
-```text
-Poor = no further Anvil processing
-```
-
----
-
-## Standard Items
-
-A Standard item uses the default repair amount multiplier:
-
-```text
-1.00×
-```
-
-After a successful Anvil operation, its Quality becomes:
-
-```text
-Standard → Poor
-```
-
----
-
-## Excellent Items
-
-Excellent items receive the default repair amount multiplier:
-
-```text
-1.15×
-```
-
-After a successful Anvil operation:
-
-```text
-Excellent → Standard
-```
-
----
-
-# Quality Degradation
-
-The Quality degradation path is therefore:
+- **Poor:** Cannot be repaired further; the relevant result is blocked.
+- **Standard:** Uses a default `1.00×` repair-amount multiplier. A successful repair degrades Quality to **Poor**.
+- **Excellent:** Uses a default `1.15×` repair-amount multiplier. A successful repair degrades Quality to **Standard**.
 
 ```text
 Excellent → Standard → Poor
 ```
 
-A later Anvil attempt on the resulting Poor item is blocked.
+This is a **repair degradation path**. The previous Wiki statement that *every* Anvil operation degrades Quality was too broad. Non-repair operations, such as eligible transformations without durability repair, can preserve the original Quality.
 
-This makes Excellent equipment more durable and more repair-friendly, but not permanently renewable.
+### Anvil Energy
 
----
-
-# Anvil Energy Cost
-
-Anvil work also consumes Energy.
-
-Its current Energy calculation uses approximately:
+The Anvil Energy calculation uses a material cost, a Quality multiplier and a work-station multiplier. In the inspected build, the approximate formula includes:
 
 ```text
-Base Material Cost
-× Quality Energy Multiplier
-× 1.5
+Anvil work cost ≈
+    Base Material Cost × Quality Energy Multiplier × 1.5
 ```
 
-The result is rounded, respects the configured minimum craft cost and is then multiplied by:
+After rounding and minimum-cost handling, the result is scaled according to the relevant Energy configuration, including `energyPerSegment` from `energy.json`. Insufficient Energy can block the operation when work blocking is enabled.
+
+---
+
+## 9. Grindstone
+
+The Grindstone is also integrated with the equipment-Quality system.
+
+- Combining two compatible, damaged items carrying Eroded Quality can count as a repair and **reduce Quality**.
+- A repair that would produce a blocked **Poor** result is not allowed under the applicable rules.
+- An operation that is not a combined durability repair can **preserve existing Quality**.
+- The default Grindstone Energy cost is configurable (`grindstoneEnergyCost`, default `1`).
+
+The behavior depends on the specific operation and items, so not every Grindstone use is a Quality-degrading repair.
+
+---
+
+## 10. Smithing Table and Diamond → Netherite
+
+Version 1.1.1 integrates the Smithing Table with **Energy, Material Mastery and Quality**. It is **not** limited to charging Energy as described in older documentation.
+
+For a supported **Diamond → Netherite** equipment upgrade, the resulting Quality depends on the player's **Netherite Material Mastery**:
+
+| Input Quality | Netherite Mastery | Output Quality |
+|---|---|---|
+| Poor | Any | Poor |
+| Standard | Below `30` | Poor |
+| Standard | `30` or higher | Standard |
+| Excellent | Below `75` | Standard |
+| Excellent | `75` or higher | Excellent |
+
+For example, an Excellent Diamond sword upgraded at Netherite Mastery `60` becomes **Standard**. With Netherite Mastery `75` or higher, its **Excellent** Quality is preserved under the default upgrade rules.
+
+The Smithing Table also applies an Energy cost. Its approximate work-cost calculation includes:
 
 ```text
-energyPerSegment
+Smithing Energy Cost ≈
+    Output Material Cost
+    × Predicted Quality Energy Multiplier
+    × 2.0
 ```
 
-from `energy.json`.
+The result is further scaled according to the Energy settings, including `energyPerSegment`. Low Energy can block taking the output when work blocking is enabled.
 
-If the player cannot afford the Energy and work blocking is enabled, the Anvil operation is cancelled.
-
----
-
-# Important Anvil Note
-
-The current implementation applies the Quality degradation when an Anvil output is taken.
-
-This means the behavior is tied to the Anvil operation itself, not only to a narrowly detected "repair" action.
-
-As a result, operations such as other valid Anvil transformations may also pass through the same Quality-degradation logic.
+> [!NOTE]
+> The table above describes the confirmed **Diamond → Netherite** preservation rules; it does not claim that every modded Smithing recipe uses the same thresholds.
 
 ---
 
-# Smithing Table
+## 11. Stonecutter, Loom and Cartography Table
 
-Smithing Table operations are also connected to Energy.
+### Stonecutter
 
-The current Smithing Energy cost is approximately:
+Stonecutter Energy cost is based on the **hardness of the output block**:
 
 ```text
-Output Material Cost
-× Predicted Quality Energy Multiplier
-× 2.0
+Stonecutter Energy Cost =
+    ceil(Output Block Hardness × stonecutterHardnessMultiplier)
 ```
 
-and is multiplied by `energyPerSegment`.
+The cost is bounded by the configured limits:
 
-If the player cannot afford the cost and Energy work blocking is enabled, the Smithing result cannot be taken.
+| Setting | Default |
+|---|---:|
+| `stonecutterHardnessMultiplier` | `1.0` |
+| `stonecutterMinEnergyCost` | `1` |
+| `stonecutterMaxEnergyCost` | `4` |
 
-The current Smithing handler does **not** run the normal CraftingService CG-gain and final-Quality calculation used by the Crafting Table.
+### Other Workstations
 
-Its primary Eroded integration in this build is the Energy cost.
+| Workstation | Default Energy cost setting |
+|---|---:|
+| Loom | `loomEnergyCost = 1` |
+| Cartography Table | `cartographyEnergyCost = 1` |
+| Grindstone | `grindstoneEnergyCost = 1` |
+
+These are configured separately from the normal Crafting Table material-tier formula.
 
 ---
 
-# Quality Lore
+## 12. Quality Tooltips and Persistent Progression
 
-Items carrying Eroded Quality receive a tooltip/lore line showing their Quality.
-
-Examples:
+Equipment carrying Eroded Quality displays a localized Quality line, for example:
 
 ```text
 Crafting quality: Poor
@@ -827,121 +487,95 @@ Crafting quality: Standard
 Crafting quality: Excellent
 ```
 
-The text is localized by the mod.
+The text is localized for the player's language.
+
+Woodworking and Smelting CG, as well as the applicable Material Mastery values, are stored in persistent player progression. They are designed to survive logout, reconnect and normal server restarts.
 
 ---
 
-# Persistent CG
+## 13. Default Gameplay Values (1.1.1)
 
-Woodworking and Smelting CG are stored in persistent player data.
+The tables below summarize important **defaults**; actual values may differ when a server administrator changes configuration.
 
-They survive:
-
-- logout
-- reconnect
-- normal server restart
-
-Both skills are clamped to:
-
-```text
-0–100
-```
-
----
-
-# Recipe Tags and Mod Compatibility
-
-Recipe difficulty is based on **output item tags**, not on the vanilla recipe's ingredient count.
-
-Eroded World includes compatibility entries for selected items from supported mods in its:
-
-```text
-#eroded:simple
-#eroded:normal
-#eroded:complex
-```
-
-tags.
-
-Optional tag entries do not require those mods to be installed.
-
-Items from other mods that are not classified by these tags currently fall back to:
-
-```text
-Complex
-```
-
-difficulty.
-
----
-
-# Default Gameplay Values
-
-## CG
+### Crafting Growth (CG)
 
 | Setting | Default |
 |---|---:|
 | Maximum CG per skill | `100` |
-| Base CG – damageable item | `0.6` |
-| Base CG – generic item | `0.1` |
-| Simple CG multiplier | `0.75` |
-| Normal CG multiplier | `1.00` |
-| Complex CG multiplier | `1.25` |
+| Damageable output base CG | `0.6` |
+| Generic output base CG | `0.1` |
+| Simple CG multiplier | `0.75×` |
+| Normal CG multiplier | `1.00×` |
+| Complex CG multiplier | `1.25×` |
 
-## Quality
+### Material Mastery
 
 | Setting | Default |
 |---|---:|
-| Poor → Standard | `40` |
-| Standard → Excellent | `120` |
+| Maximum Mastery per material | `100` |
+| Poor → Standard threshold | `20` |
+| Standard → Excellent threshold | `60` |
 | Input Quality influence | `15` |
 | Poor-input Excellent block threshold | `0.5` |
-| Poor durability | `0.65×` |
-| Standard durability | `1.00×` |
-| Excellent durability | `1.40×` |
+| Netherite mastery to preserve Standard | `30` |
+| Netherite mastery to preserve Excellent | `75` |
+
+Material gain multipliers are listed in [Material Categories](#material-categories).
+
+### Equipment Quality and Repairs
+
+| Setting | Default |
+|---|---:|
+| Poor maximum durability | `0.65×` |
+| Standard maximum durability | `1.00×` |
+| Excellent maximum durability | `1.40×` |
 | Standard repair amount | `1.00×` |
 | Excellent repair amount | `1.15×` |
 
-## Crafting Energy
+### Crafting Energy
 
 | Setting | Default |
 |---|---:|
 | Minimum craft cost | `1` |
-| Minor | `0` |
-| Wood | `1` |
-| Stone | `2` |
-| Iron | `3` |
-| Diamond | `4` |
-| Netherite | `5` |
-| Simple difficulty | `0.80×` |
-| Normal difficulty | `1.00×` |
-| Complex difficulty | `1.30×` |
-| Poor Quality | `1.10×` |
-| Standard Quality | `1.00×` |
-| Excellent Quality | `0.90×` |
+| Minor / other material cost | `0` |
+| Wood cost | `1` |
+| Stone cost | `2` |
+| Iron cost | `3` |
+| Diamond cost | `4` |
+| Netherite cost | `5` |
+| Simple recipe multiplier | `0.80×` |
+| Normal recipe multiplier | `1.00×` |
+| Complex recipe multiplier | `1.30×` |
+| Poor Quality multiplier | `1.10×` |
+| Standard Quality multiplier | `1.00×` |
+| Excellent Quality multiplier | `0.90×` |
 
 ---
 
-# Configuration
+## 14. Configuration and Related Wiki Pages
 
-Crafting and Quality settings are stored in:
+Crafting, CG, Mastery, Quality and workstation settings are stored under:
 
 ```text
 config/ErodedWorld/crafting.json
 ```
 
-For the full configuration reference, see:
+Some Energy behavior is configured separately in:
 
-[[Crafting & Quality Config]]
+```text
+config/ErodedWorld/energy.json
+```
 
-For Energy behavior, see:
+See these Wiki pages for additional instructions:
 
-[[Energy & Stamina]]
+- [[Crafting & Quality Config]]
+- [[Energy & Stamina]]
+- [[Energy & Stamina Config]]
+- [[Special Items & Blocks]]
+- [[Loot System Config]]
+- [[Configuration Guide]]
 
-For special Eroded recipes, see:
+---
 
-[[Special Items & Blocks]]
-
-For Eroded loot Quality behavior, see:
-
-[[Loot System Config]]
+> [!NOTE]
+> **Version and verification scope:** The values and supported behavior here are based on a static review of the official 1.1.1 JAR files for both Minecraft version families. Actual game/server behavior should be validated on the matching Minecraft, Fabric Loader and Fabric API versions. For historical releases, consult their corresponding source branch and release documentation.
