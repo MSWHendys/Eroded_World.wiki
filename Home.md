@@ -12,41 +12,30 @@ Welcome to the official documentation for **Eroded World**.
 
 ## Supported Minecraft Versions
 
-Eroded World is maintained for multiple Minecraft versions.
+Eroded World is available for multiple Minecraft versions through separate Fabric builds.
 
-Current supported version range:
+**Current listed mod release: 1.1.1**
 
-```text
-Minecraft 1.21.6 – 26.2
-```
+| Minecraft | Eroded World | Java | Status |
+|---|---|---|---|
+| 1.21.6–1.21.8 | 1.1.1 | 21 | Supported |
+| 1.21.9 | 1.1.1 | 21 | Supported |
+| 1.21.10 | 1.1.1 | 21 | Supported |
+| 1.21.11 | 1.1.1 | 21 | Supported |
+| 26.1–26.1.2 | 1.1.1 | 25 | Supported |
+| 26.2 | 1.1.1 | 25 | Supported |
+| 26.3 | 1.1.1 | 25 | Supported |
+| 26.4-snapshot-3 | 1.1.1 | 25 | **Experimental** |
 
-Current maintained branches include:
+**Requirements:** Fabric Loader and Fabric API compatible with the selected Minecraft version. The exact minimum versions depend on the build. **Cloth Config API is not required by Eroded World.**
 
-- Minecraft 1.21.6 – 1.21.8
-- Minecraft 1.21.9
-- Minecraft 1.21.10
-- Minecraft 1.21.11
-- Minecraft 26.1 – 26.1.2
-- Minecraft 26.2
+Eroded World includes client and server components. For multiplayer, use matching compatible builds on the server and connecting clients.
 
-> [!NOTE]
-> A Minecraft 26.3 branch also exists, but it should be listed here as fully supported only after that build is confirmed for release.
+> **Important:** Always select the correct download for your Minecraft version. Snapshot compatibility does not guarantee compatibility with the final stable release.
 
-General requirements:
-
-- Fabric Loader
-- Fabric API
-- Java 21+
-
-Exact Fabric Loader and Fabric API minimum versions can differ between Minecraft branches.
-
-> [!IMPORTANT]
-> **Cloth Config API is not required.**
->
-> Eroded World uses its own native JSON configuration system.
-
-Eroded World is a **client + server mod**.  
-For multiplayer, install the matching Eroded World version on both the server and connecting clients.
+**Downloads:** [Modrinth](https://modrinth.com/mod/eroded-world) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/eroded-world)  
+**Source code:** [Version branches](https://github.com/MSWHendys/Eroded_World/branches) · [Main repository](https://github.com/MSWHendys/Eroded_World)  
+**Website:** [Eroded World](https://mcstoryworld.cz/eroded-world/)
 
 ---
 
@@ -165,6 +154,21 @@ Quality affects durability and interacts with repairs and input-item Quality.
 
 ---
 
+### Material Mastery (introduced in 1.1.1)
+
+Material Mastery adds separate experience progression for equipment materials, including **wood, leather, stone, iron, gold, diamond, and netherite**. Crafting equipment can improve a player's proficiency with the relevant material, helping unlock better quality results.
+
+- Experience with one material does not automatically transfer to another.
+- The crafting interface can preview the expected result quality.
+- Supported upgrades and item transformations can preserve quality.
+- Advanced workstations, including anvils and smithing tables, interact with Energy and item quality.
+- Poor-quality equipment cannot be repaired under the updated rules.
+
+The earlier Woodworking and Smelting CG system is part of the project's progression history. **Some detailed formulas in the older Crafting & Quality Wiki page may describe an earlier release and should be checked against the 1.1.1 source code before being treated as current.**
+
+See [Crafting & Quality](Crafting-&-Quality) and the [official release description](https://modrinth.com/mod/eroded-world).
+
+---
 ### Death & Recovery
 
 Death creates a protected recovery objective.
@@ -306,17 +310,20 @@ See:
 | Property | Value |
 |---|---|
 | Mod ID | `eroded` |
-| Minecraft | `1.21.6 – 26.2` |
-| Loader | Fabric |
+| Current listed release | `1.1.1` |
+| Minecraft | `1.21.6–1.21.11`, `26.1–26.3`, `26.4-snapshot-3` (experimental) |
+| Mod loader | Fabric |
 | Fabric Loader | Version-dependent |
 | Fabric API | Version-dependent |
-| Java | `21+` |
+| Java for Minecraft 1.21.x | Java 21 |
+| Java for Minecraft 26.x | Java 25 |
 | Environment | Client + Server |
-| Configuration | Native JSON configuration |
+| Configuration | Native JSON under `config/ErodedWorld/` |
 | Languages | English and Czech |
+| Current release license | All Rights Reserved |
 
-> [!NOTE]
-> The exact Eroded World build number and dependency minimums depend on the selected Minecraft version.
+**Note:** Minimum dependency versions and build artifacts vary by Minecraft branch. See the matching version's release page and source branch. Historical releases may have different license notices; consult the relevant released files.
+
 
 ---
 
