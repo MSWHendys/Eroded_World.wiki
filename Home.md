@@ -136,21 +136,26 @@ Claims support:
 
 ### Crafting & Item Quality
 
-Crafting can consume Energy and improve two Crafting Growth skills:
+Eroded World expands crafting with Energy costs,
+equipment quality, material progression, and
+workstation mechanics.
 
-- Woodworking
-- Smelting
-
-Supported equipment can receive:
+Equipment can receive three quality levels:
 
 - **Poor**
 - **Standard**
 - **Excellent**
 
-Quality affects durability and interacts with repairs and input-item Quality.
+Version 1.1.1 introduces Material Mastery, allowing
+players to develop proficiency with different
+equipment materials.
+
+Earlier Woodworking and Smelting CG mechanics
+are documented as historical technical references.
 
 - [[Crafting & Quality]]
 - [[Crafting & Quality Config]]
+
 
 ---
 
