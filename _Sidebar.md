@@ -44,6 +44,8 @@
 
 ---
 
-**Minecraft:** 1.21.6 – 26.2  
-**Loader:** Fabric  
-**Java:** 21+
+Minecraft: **1.21.6–1.21.11 · 26.1–26.3**  
+Experimental: **26.4-snapshot-3**  
+Loader: **Fabric**  
+Java: **21 (1.21.x) / 25 (26.x)**  
+Current release: **1.1.1**
