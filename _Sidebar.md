@@ -41,6 +41,7 @@
 ## Help
 
 - [FAQ](FAQ)
+- [[Server & Modpack Information]]
 
 ---
 
