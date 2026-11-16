@@ -12,22 +12,31 @@ The system is server-authoritative. Energy cost, CG gain and final Quality are r
 
 ---
 
-# Crafting Growth (CG)
+> [!IMPORTANT]
+> **Version 1.1.1 update — Material Mastery**
+>
+> Eroded World 1.1.1 introduced independent material-based experience progression for wood, leather, stone, iron, gold, diamond, and netherite. Players develop skills by crafting equipment of the corresponding material. Expected item quality can be previewed, and supported upgrades preserve item quality.
+>
+> The detailed **Woodworking / Smelting CG formulas and numeric examples below were documented for an earlier implementation**. They are retained as historical technical reference and may not accurately represent the current 1.1.1 calculation. Verify current formulas against the appropriate 1.1.1 source branch before using them for configuration or balancing.
+>
+> [Current Eroded World overview](https://mcstoryworld.cz/eroded-world/) · [Modrinth description](https://modrinth.com/mod/eroded-world) · [Source branches](https://github.com/MSWHendys/Eroded_World/branches)
 
-Eroded World currently tracks two crafting skills:
+---
 
-- **Woodworking**
-- **Smelting**
+# Crafting Growth (CG) – Legacy Reference
 
-Each skill ranges from:
-
-```text
-0–100 CG
-```
-
-CG is persistent and survives normal server restarts.
-
-Progress becomes slower as a skill approaches 100.
+> **Historical documentation**
+>
+> Earlier Eroded World releases documented two
+> Crafting Growth skills: Woodworking and Smelting.
+>
+> Version 1.1.1 introduced Material Mastery with
+> separate progression for equipment materials.
+>
+> The formulas and numerical examples below describe
+> the earlier CG implementation. They are preserved
+> for reference and should not be treated as current
+> 1.1.1 mechanics without source-code verification.
 
 ---
 
