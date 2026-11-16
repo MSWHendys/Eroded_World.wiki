@@ -46,33 +46,25 @@ For multiplayer, use the matching Eroded World build on the server and clients.
 
 ## Which Minecraft versions are supported?
 
-Eroded World is maintained across multiple Minecraft branches.
+Eroded World 1.1.1 has separate Fabric builds for Minecraft **1.21.6–1.21.11**, **26.1–26.3**, and **26.4-snapshot-3** (experimental).
 
-Current maintained builds span approximately:
+| Minecraft | Java | Status |
+|---|---|---|
+| 1.21.6–1.21.11 | 21 | Supported |
+| 26.1–26.3 | 25 | Supported |
+| 26.4-snapshot-3 | 25 | Experimental |
 
-```text
-Minecraft 1.21.6 – 26.2
-```
-
-The exact Fabric Loader and Fabric API requirements depend on the Minecraft branch.
-
-A 26.3 branch may also exist during development, but it should only be treated as a supported release once that build is confirmed.
+Choose the download that matches your Minecraft version: [Modrinth](https://modrinth.com/mod/eroded-world) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/eroded-world).
 
 ---
 
 ## What dependencies do I need?
 
-Eroded World requires:
+Install **Fabric Loader** and **Fabric API** versions compatible with your selected Minecraft and Eroded World build. Eroded World includes client and server systems.
 
-- Fabric Loader
-- Fabric API
-- Java 21+
+**Cloth Config API and Cardinal Components API are not direct requirements of current Eroded World builds.** An additional modpack may independently require these or other libraries.
 
-The exact minimum Loader/API version depends on the Minecraft branch.
-
-**Cloth Config API is not required.**
-
-Eroded World uses its own native JSON configuration system.
+For exact dependency minimums, consult the download page of the specific build rather than using a single value for all Minecraft versions.
 
 ---
 
