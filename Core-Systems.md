@@ -418,40 +418,14 @@ See:
 
 ---
 
-## Crafting & CG Progression
+## Crafting, CG and Material Mastery Progression
 
-Crafting in Eroded World is connected to player progression.
+Crafting in Eroded World supports **two separate, active progression systems**:
 
-The mod tracks two main Crafting Growth values:
+- **Woodworking and Smelting Crafting Growth (CG)** — earned during supported crafting actions. CG also influences the Energy restored from food.
+- **Material Mastery** — separate progression for wood, leather, stone, gold, iron, diamond, netherite and other materials. It influences the Quality of eligible crafted equipment.
 
-- **Woodworking CG**
-- **Smelting CG**
-
-These improve gradually through supported crafting activity.
-
-CG influences the quality of crafted equipment.
-
-Crafting can also consume Energy depending on the recipe and resulting item.
-## What Determines Quality?
-
-In Eroded World **1.1.1**, equipment Quality is determined mainly by:
-
-- the player's **Material Mastery** for the crafted equipment material;
-- the average Quality of **inputs that explicitly carry Eroded Quality**.
-
-Woodworking and Smelting **Crafting Growth (CG)** remain active, but they no longer directly determine equipment Quality. They still contribute to other progression effects, including Energy recovered from food.
-
-Default effective Quality thresholds:
-
-```text
-Below 20     → Poor
-20 to < 60   → Standard
-60 or higher → Excellent
-```
-
-The input-Quality modifier can raise or lower the effective score. Ordinary ingredients without an explicit Eroded Quality component do not dilute the input average. Material Mastery grows as you craft applicable equipment, and the preview can help estimate the result.
-
-Current Energy does not directly determine Quality; being fully rested does not automatically give Excellent equipment.
+Crafting can also consume Energy depending on the recipe and predicted Quality.
 
 See [[Crafting & Quality]] and [[Crafting & Quality Config]].
 
@@ -459,50 +433,9 @@ See [[Crafting & Quality]] and [[Crafting & Quality Config]].
 
 ## Item Quality
 
-Supported crafted equipment can receive one of three Quality levels:
+Supported crafted equipment can receive **Poor**, **Standard**, or **Excellent** Quality. In version 1.1.1, the effective score uses the relevant **Material Mastery**, modified by the Quality of explicitly Quality-bearing inputs. Woodworking and Smelting CG are **not** added together to compute equipment Quality.
 
-- **Poor**
-- **Standard**
-- **Excellent**
-
-Quality is determined mainly by:
-
-- player CG
-- input-item quality
-
-Current Energy does **not** directly determine the resulting Quality.
-
-### Quality effects
-
-Quality currently affects item durability.
-
-Default durability behavior:
-
-| Quality | Durability |
-|---|---:|
-| Poor | 65% |
-| Standard | 100% |
-| Excellent | 140% |
-
-Quality does not automatically change weapon attack damage.
-
-### Repairs
-
-Repairing equipment through an anvil can degrade Quality.
-
-The progression is:
-
-```text
-Excellent → Standard → Poor
-```
-
-Poor-quality equipment cannot be repaired normally through the Eroded anvil system.
-
-This makes high-quality gear valuable, but not permanent.
-
-See:
-
-[[Crafting & Quality]]
+By default, the effective Quality score needs **20** for Standard and **60** for Excellent. These thresholds are configurable. Current Energy does not directly determine the resulting Quality.
 
 ---
 
