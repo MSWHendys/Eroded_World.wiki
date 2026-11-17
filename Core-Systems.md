@@ -53,11 +53,7 @@ Energy can recover through:
 
 The **Energy Stabilizer** temporarily prevents normal Energy consumption.
 
-See:
-
-[[Energy & Stamina]]
-
-[[Energy & Stamina Config]]
+See: [[Energy & Stamina]] and [[Energy & Stamina Config]]
 
 ---
 
@@ -80,9 +76,7 @@ Using the wrong tool on hard blocks can be dramatically more expensive than usin
 
 This means Energy management is not only about how much you mine, but also **how efficiently you mine**.
 
-See:
-
-[[Energy & Stamina]]
+See: [[Energy & Stamina]]
 
 ---
 
@@ -128,13 +122,7 @@ While held, it can provide:
 
 When placed, the Warding Lamp instead releases a one-use defensive blast and destroys itself.
 
-See:
-
-[[Darkness & Atmosphere]]
-
-[[Darkness & Atmosphere Config]]
-
-[[Special Items & Blocks]]
+See: [[Darkness & Atmosphere]] and [[Darkness & Atmosphere Config]] and [[Special Items & Blocks]]
 
 ---
 
@@ -148,9 +136,7 @@ This makes light management increasingly difficult in heavily damaged territory.
 
 A held Warding Lamp can suppress nearby Light Eater actions.
 
-See:
-
-[[Darkness & Atmosphere]]
+See: [[Darkness & Atmosphere]]
 
 ---
 
@@ -210,11 +196,7 @@ High Threat can influence:
 
 Low-Threat areas can recover over time when player disturbance stops.
 
-See:
-
-[[Territory System]]
-
-[[Territory & Ecosystem Config]]
+See: [[Territory System]] and [[Territory & Ecosystem Config]]
 
 ---
 
@@ -264,9 +246,7 @@ Unlike the normal mining counter, `miningScore` does not gradually decay by itse
 
 However, old inactive Territory Cells can eventually be removed by Territory State Pruning when that system is enabled.
 
-See:
-
-[[Territory System]]
+See: [[Territory System]]
 
 ---
 
@@ -309,9 +289,7 @@ When digging steeply downward, it can instead form above the player.
 
 Successful collapses can also spawn hostile Eroded encounters.
 
-See:
-
-[[Mining & Collapse]]
+See: [[Mining & Collapse]]
 
 ---
 
@@ -380,11 +358,7 @@ Permissions can be managed for:
 
 Multiple adjacent Anchors can therefore form one larger managed territory.
 
-See:
-
-[[Territory System]]
-
-[[Special Items & Blocks]]
+See: [[Territory System]] and [[Special Items & Blocks]]
 
 ---
 
@@ -410,11 +384,7 @@ Spawn Protection can protect the world's shared spawn area against:
 
 Creative and OP bypasses are configurable separately.
 
-See:
-
-[[Territory System]]
-
-[[Territory & Ecosystem Config]]
+See: [[Territory System]] and [[Territory & Ecosystem Config]]
 
 ---
 
@@ -491,9 +461,7 @@ Quality from the Eroded loot generator.
 
 The `quality` field present in `loot.json` is currently not used by the generator.
 
-See:
-
-[[Loot System Config]]
+See: [[Loot System Config]]
 
 ---
 
@@ -512,11 +480,7 @@ The Death Chest is protected for a limited recovery period.
 
 Its data is designed to survive server restarts.
 
-See:
-
-[[Death System]]
-
-[[Death & Soul Recovery Config]]
+See: [[Death System]] and [[Death & Soul Recovery Config]]
 
 ---
 
@@ -546,11 +510,7 @@ While the required death memory is active, the Return Compass can also damage:
 
 The feature is configurable in `death.json`.
 
-See:
-
-[[Death System]]
-
-[[Special Items & Blocks]]
+See: [[Death System]] and [[Special Items & Blocks]]
 
 ---
 
@@ -570,9 +530,7 @@ It can end early under configured conditions, including offensive player actions
 
 Respawn Protection is separate from global Spawn Protection.
 
-See:
-
-[[Death System]]
+See: [[Death System]]
 
 ---
 
@@ -592,9 +550,7 @@ Current Eroded World content includes:
 | **Death Chest** | Stores protected death inventory |
 | **Eroded Block** | Decorative block and special crafting component |
 
-See:
-
-[[Special Items & Blocks]]
+See: [[Special Items & Blocks]]
 
 ---
 
@@ -625,9 +581,7 @@ Configuration supports:
 
 Cloth Config API / AutoConfig is not used by the current configuration system.
 
-See:
-
-[[Configuration Guide]]
+See: [[Configuration Guide]]
 
 ---
 
