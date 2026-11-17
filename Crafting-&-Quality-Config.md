@@ -1,5 +1,3 @@
-# Crafting & Quality Config — Eroded World 1.1.1
-
 Configuration file: `config/ErodedWorld/crafting.json`  
 **Applicable builds:** Minecraft 1.21.6–1.21.11 and 26.1–26.4-snapshot-3.  
 **Verification:** Defaults and field names checked against the compiled `CraftingConfig` classes in the 1.21.11 JAR; both version families were compared in the static 1.1.1 audit. This does not replace runtime testing.
