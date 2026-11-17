@@ -136,44 +136,32 @@ Claims support:
 
 ### Crafting & Item Quality
 
-Eroded World expands crafting with Energy costs,
-equipment quality, material progression, and
-workstation mechanics.
+Eroded World expands crafting with Energy costs, equipment Quality, **two active progression systems**, and workstation mechanics.
 
-Equipment can receive three quality levels:
+- **Crafting Growth (CG)** — Woodworking and Smelting continue to increase through crafting. They also affect Energy restored from food.
+- **Material Mastery** — independent experience for different equipment materials, used to determine crafted equipment Quality.
 
-- **Poor**
-- **Standard**
-- **Excellent**
-
-Version 1.1.1 introduces Material Mastery, allowing
-players to develop proficiency with different
-equipment materials.
-
-Earlier Woodworking and Smelting CG mechanics
-are documented as historical technical references.
+Supported equipment can receive **Poor**, **Standard**, or **Excellent** Quality. Higher Quality improves maximum durability, while repairs can reduce the Quality of equipment.
 
 - [[Crafting & Quality]]
 - [[Crafting & Quality Config]]
-
 
 ---
 
 ### Material Mastery (introduced in 1.1.1)
 
-Material Mastery adds separate experience progression for equipment materials, including **wood, leather, stone, iron, gold, diamond, and netherite**. Crafting equipment can improve a player's proficiency with the relevant material, helping unlock better quality results.
+Material Mastery tracks **wood, leather, stone, gold, iron, diamond, netherite and other materials** independently. Crafting supported equipment increases proficiency with its material and can improve the resulting Quality.
 
-- Experience with one material does not automatically transfer to another.
-- The crafting interface can preview the expected result quality.
-- Supported upgrades and item transformations can preserve quality.
-- Advanced workstations, including anvils and smithing tables, interact with Energy and item quality.
-- Poor-quality equipment cannot be repaired under the updated rules.
+- The default Quality thresholds are **20** for Standard and **60** for Excellent, adjusted by input Quality.
+- The crafting preview estimates the resulting equipment Quality.
+- Netherite upgrades can preserve Standard or Excellent Quality depending on **Netherite Mastery**.
+- Anvils and Grindstones have separate Quality and repair rules; Smithing Tables also interact with Material Mastery and Energy.
+- Poor-quality equipment cannot be repaired under the applicable repair restrictions.
 
-The earlier Woodworking and Smelting CG system is part of the project's progression history. **Some detailed formulas in the older Crafting & Quality Wiki page may describe an earlier release and should be checked against the 1.1.1 source code before being treated as current.**
-
-See [Crafting & Quality](Crafting-&-Quality) and the [official release description](https://modrinth.com/mod/eroded-world).
+See [[Crafting & Quality]] for the verified 1.1.1 formulas and workstation behavior.
 
 ---
+
 ### Death & Recovery
 
 Death creates a protected recovery objective.
