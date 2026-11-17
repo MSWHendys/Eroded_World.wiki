@@ -306,28 +306,26 @@ It has reduced maximum durability.
 
 ## What Determines Quality?
 
-Crafting Quality is based mainly on:
+In Eroded World **1.1.1**, equipment Quality is determined mainly by:
 
-- Woodworking CG
-- Smelting CG
-- quality of input items
+- the player's **Material Mastery** for the crafted equipment material;
+- the average Quality of **inputs that explicitly carry Eroded Quality**.
 
-Current Energy does **not** directly improve the Quality of the crafted item.
+Woodworking and Smelting **Crafting Growth (CG)** remain active, but they no longer directly determine equipment Quality. They still contribute to other progression effects, including Energy recovered from food.
 
-Being fully rested does not automatically produce Excellent equipment.
-
-Instead, improve your crafting skills over time and use better-quality ingredients.
-
-Default Quality thresholds are based on the combined crafting score:
+Default effective Quality thresholds:
 
 ```text
-Poor → Standard: 40
-Standard → Excellent: 120
+Below 20     → Poor
+20 to < 60   → Standard
+60 or higher → Excellent
 ```
 
-See:
+The input-Quality modifier can raise or lower the effective score. Ordinary ingredients without an explicit Eroded Quality component do not dilute the input average. Material Mastery grows as you craft applicable equipment, and the preview can help estimate the result.
 
-[[Crafting & Quality]]
+Current Energy does not directly determine Quality; being fully rested does not automatically give Excellent equipment.
+
+See [[Crafting & Quality]] and [[Crafting & Quality Config]].
 
 ---
 
