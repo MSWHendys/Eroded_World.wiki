@@ -1016,40 +1016,30 @@ See:
 
 ## What are Crafting Growth skills?
 
-Eroded World currently tracks:
+Eroded World 1.1.1 continues to track **Woodworking CG** and **Smelting CG** (normally 0–100 each). They increase through crafting with diminishing returns and contribute to the Energy restored by food.
 
-```text
-Woodworking
-Smelting
-```
-
-Each skill ranges from:
-
-```text
-0–100
-```
-
-Crafting grants progressively less CG as the skill rises.
+**Material Mastery** is a separate progression system used to determine crafted equipment Quality.
 
 ---
 
 ## How is item Quality calculated?
 
-Current Quality uses approximately:
+For eligible crafted equipment, the 1.1.1 effective score is approximately:
 
 ```text
-Woodworking CG
-+ Smelting CG
-+ Input Quality adjustment
+Material Mastery for the output material
++ (Average explicit input Quality - 1.0) × 15
 ```
 
 Default thresholds:
 
 ```text
-Below 40  → Poor
-40–119     → Standard
-120+       → Excellent
+Below 20     → Poor
+20 to < 60   → Standard
+60 or higher → Excellent
 ```
+
+Woodworking and Smelting CG are **not** added together to calculate item Quality. Values are configurable in `crafting.json`, under `quality.materialMastery`.
 
 ---
 
@@ -1075,17 +1065,10 @@ Excellent ×1.40
 
 ## Do normal ingredients count toward input Quality?
 
-Yes, in the current implementation.
+**No.** Only ingredients with an **explicit Eroded Quality component** participate in the input-Quality average. Unmarked ingredients are ignored for the average; if none of the ingredients carries Quality, the average is `1.0` (neutral).
 
-An ingredient without an explicit Eroded Quality component resolves as:
+For example, an Excellent-quality tool used alongside an ordinary iron ingot and stick contributes an average Quality of `2.0`, not `(2+1+1)/3`.
 
-```text
-Standard
-```
-
-for input-Quality averaging.
-
-So normal ingredients can dilute the effect of an Excellent or Poor Quality component ingredient.
 
 ---
 
@@ -1097,31 +1080,25 @@ Poor Quality items are currently blocked from normal Anvil result generation whe
 
 ## Does Anvil use reduce Quality?
 
-Yes.
-
-Current degradation:
+**Durability repair operations** can degrade Eroded Quality:
 
 ```text
-Excellent → Standard
-Standard  → Poor
-Poor      → Poor
+Excellent → Standard → Poor
 ```
 
-The current implementation applies this on valid Anvil output take, not only narrowly detected durability repairs.
+Poor equipment cannot be repaired further under the applicable rules. Not every Anvil action is necessarily a durability repair: some non-repair transformations preserve Quality.
 
 ---
 
 ## Does Smithing increase CG and calculate new Quality?
 
-Not currently.
+Smithing does **not** simply use the normal Crafting Table CG pipeline. However, in 1.1.1 it **does** integrate Energy with equipment Quality and Material Mastery. In supported **Diamond → Netherite** upgrades, Netherite Mastery affects preservation of the source Quality:
 
-The Smithing integration currently applies Eroded Energy cost but does not run the full normal Crafting Table:
+- Standard requires at least **30 Netherite Mastery** to stay Standard.
+- Excellent requires at least **75 Netherite Mastery** to stay Excellent; otherwise it becomes Standard.
+- Poor remains Poor.
 
-- CG gain
-- input-Quality calculation
-- final Quality application
-
-pipeline.
+See [[Crafting & Quality]] for details.
 
 ---
 
